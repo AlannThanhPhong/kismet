@@ -65,6 +65,15 @@ export const designedInvitations = [
     coverImage: "/wedding-invitations/Template%20s%E1%BB%91%206/images/template6-cover.jpg",
   },
   {
+    code: "template7",
+    slug: "template7",
+    displayTitle: "COASTAL SERENITY · AMALFI COAST",
+    couple: { partnerOne: "Anastasia", partnerTwo: "Dmitry" },
+    event: { date: "2025-06-21T16:30:00.000Z", venue: "Villa Cimbrone · Ravello", address: "Amalfi Coast, Italy" },
+    template: "template7",
+    coverImage: "/wedding-invitations/template7/images/photo_2026-10-22_16-13-38.jpg",
+  },
+  {
     code: "20260323-NDNL",
     slug: "20260323-NDNL",
     displayTitle: "LOVE AT FIRST SIGHT · YÊU TỪ CÁI NHÌN ĐẦU TIÊN",

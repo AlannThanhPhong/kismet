@@ -1,0 +1,2695 @@
+/* ==========================================================================
+   TEMPLATE 07 · COASTAL SERENITY (ANASTASIA & DMITRY)
+   Aqua Fluid Animated Opening + Coastal Slate-Blue & Warm Cream Aesthetic
+   ========================================================================== */
+
+:root {
+  --cream-paper: #f5f0e8;
+  --cream-soft: #faf7f2;
+  --cream-edge: #e9e2d6;
+  --coastal-pale: #b9cadd;
+  --coastal-mist: #8fa9c7;
+  --coastal-slate: #5d7ba3;
+  --coastal-deep: #4b6992;
+  --coastal-navy: #294366;
+  --ink-navy: #243957;
+  --ink-muted: #5b6d85;
+  --ink-on-blue: #f7f4ee;
+  --ink-on-blue-soft: rgba(247, 244, 238, 0.82);
+
+  --font-script: 'Alex Brush', cursive;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --max-width: 780px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  background: var(--coastal-slate);
+  color: var(--ink-navy);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--coastal-slate);
+  color: var(--ink-navy);
+  line-height: 1.65;
+  overflow-x: hidden;
+  position: relative;
+}
+
+body.invitation-closed {
+  overflow: hidden;
+  height: 100dvh;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+button {
+  font-family: inherit;
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Subtle paper grain across page */
+.paper-grain-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0.04;
+  background-image: radial-gradient(#1f314a 0.8px, transparent 0);
+  background-size: 4px 4px;
+}
+
+/* ==========================================================================
+   1. AQUA FLUID OPENING ANIMATION GATE (#coastal-cover-gate)
+   ========================================================================== */
+.coastal-cover-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow: hidden;
+  background: linear-gradient(165deg, #eef4f9 0%, #c9dced 38%, #6d8eb6 78%, #3c5980 100%);
+  transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.95s ease;
+}
+
+body.invitation-opened .coastal-cover-gate {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.aqua-fluid-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.aqua-caustic-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(55px);
+  mix-blend-mode: screen;
+  opacity: 0.55;
+  animation: aquaGlowFloat 11s ease-in-out infinite alternate;
+}
+
+.glow-a {
+  width: 58vmax;
+  height: 58vmax;
+  top: -18vmax;
+  left: -14vmax;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.88) 0%, rgba(169, 206, 236, 0.35) 55%, transparent 72%);
+}
+
+.glow-b {
+  width: 52vmax;
+  height: 52vmax;
+  bottom: -18vmax;
+  right: -10vmax;
+  background: radial-gradient(circle, rgba(160, 206, 240, 0.72) 0%, rgba(93, 123, 163, 0.28) 60%, transparent 75%);
+  animation-delay: -4s;
+  animation-duration: 13s;
+}
+
+.glow-c {
+  width: 40vmax;
+  height: 40vmax;
+  top: 28%;
+  left: 34%;
+  background: radial-gradient(circle, rgba(235, 246, 255, 0.65) 0%, transparent 68%);
+  animation-delay: -7s;
+  animation-duration: 9s;
+}
+
+@keyframes aquaGlowFloat {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(4vw, -3vh, 0) scale(1.09); }
+  100% { transform: translate3d(-3vw, 4vh, 0) scale(0.95); }
+}
+
+/* Flowing Liquid SVG Waves */
+.fluid-wave {
+  position: absolute;
+  left: -12%;
+  width: 124%;
+  height: 100%;
+  bottom: 0;
+  transition: transform 1.05s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.9s ease;
+}
+
+.wave-back path {
+  fill: rgba(58, 86, 126, 0.45);
+}
+
+.wave-mid path {
+  fill: rgba(113, 146, 186, 0.42);
+}
+
+.wave-front path {
+  fill: rgba(242, 246, 251, 0.56);
+}
+
+.wave-back {
+  animation: waveTideA 9.5s ease-in-out infinite alternate;
+}
+
+.wave-mid {
+  animation: waveTideB 7.5s ease-in-out infinite alternate;
+}
+
+.wave-front {
+  animation: waveTideC 6.5s ease-in-out infinite alternate;
+}
+
+@keyframes waveTideA {
+  0% { transform: translate3d(-3%, 2%, 0) scaleY(1); }
+  100% { transform: translate3d(3%, -2.5%, 0) scaleY(1.06); }
+}
+
+@keyframes waveTideB {
+  0% { transform: translate3d(3%, 0%, 0) scaleY(1.03); }
+  100% { transform: translate3d(-4%, 3%, 0) scaleY(0.96); }
+}
+
+@keyframes waveTideC {
+  0% { transform: translate3d(-2%, 3%, 0) scaleY(0.97); }
+  100% { transform: translate3d(2.5%, -1.5%, 0) scaleY(1.05); }
+}
+
+/* Morphing Watercolor Blobs */
+.aqua-blob {
+  position: absolute;
+  border-radius: 44% 56% 62% 38% / 48% 36% 64% 52%;
+  filter: blur(18px);
+  opacity: 0.48;
+  animation: blobMorph 10s ease-in-out infinite alternate;
+}
+
+.blob-1 {
+  width: 340px;
+  height: 340px;
+  top: 8%;
+  left: 6%;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.72), rgba(145, 181, 214, 0.42));
+}
+
+.blob-2 {
+  width: 380px;
+  height: 380px;
+  bottom: 6%;
+  right: 4%;
+  background: linear-gradient(135deg, rgba(93, 123, 163, 0.55), rgba(186, 214, 238, 0.45));
+  animation-delay: -3.5s;
+}
+
+.blob-3 {
+  width: 240px;
+  height: 240px;
+  top: 52%;
+  left: 12%;
+  background: linear-gradient(135deg, rgba(250, 246, 238, 0.62), rgba(164, 198, 228, 0.35));
+  animation-delay: -6s;
+}
+
+@keyframes blobMorph {
+  0% {
+    border-radius: 44% 56% 62% 38% / 48% 36% 64% 52%;
+    transform: translate(0, 0) rotate(0deg);
+  }
+  50% {
+    border-radius: 58% 42% 36% 64% / 38% 60% 40% 62%;
+    transform: translate(18px, -14px) rotate(12deg);
+  }
+  100% {
+    border-radius: 38% 62% 54% 46% / 60% 44% 56% 40%;
+    transform: translate(-12px, 14px) rotate(-10deg);
+  }
+}
+
+/* Rising Water & Pearl Particles */
+.aqua-pearls-drift span {
+  position: absolute;
+  bottom: -24px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #ffffff 0%, rgba(226, 239, 250, 0.85) 55%, rgba(125, 158, 196, 0.45) 100%);
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.7);
+  animation: pearlRise 9s linear infinite;
+}
+
+.aqua-pearls-drift span:nth-child(1) { left: 10%; width: 7px; height: 7px; animation-duration: 8s; animation-delay: 0s; }
+.aqua-pearls-drift span:nth-child(2) { left: 22%; width: 12px; height: 12px; animation-duration: 11s; animation-delay: -2s; }
+.aqua-pearls-drift span:nth-child(3) { left: 36%; width: 6px; height: 6px; animation-duration: 7.5s; animation-delay: -5s; }
+.aqua-pearls-drift span:nth-child(4) { left: 48%; width: 9px; height: 9px; animation-duration: 10s; animation-delay: -1s; }
+.aqua-pearls-drift span:nth-child(5) { left: 62%; width: 11px; height: 11px; animation-duration: 9.2s; animation-delay: -6s; }
+.aqua-pearls-drift span:nth-child(6) { left: 74%; width: 7px; height: 7px; animation-duration: 8.5s; animation-delay: -3s; }
+.aqua-pearls-drift span:nth-child(7) { left: 84%; width: 13px; height: 13px; animation-duration: 12s; animation-delay: -4.5s; }
+.aqua-pearls-drift span:nth-child(8) { left: 92%; width: 8px; height: 8px; animation-duration: 9.8s; animation-delay: -7s; }
+
+@keyframes pearlRise {
+  0% {
+    transform: translateY(0) translateX(0) scale(0.7);
+    opacity: 0;
+  }
+  18% { opacity: 0.85; }
+  80% { opacity: 0.7; }
+  100% {
+    transform: translateY(-108vh) translateX(18px) scale(1.1);
+    opacity: 0;
+  }
+}
+
+/* Exit Ripple when clicking to open */
+.aqua-exit-ripple {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  background: radial-gradient(circle, rgba(245, 240, 232, 0.92) 0%, rgba(185, 202, 221, 0.75) 55%, rgba(255, 255, 255, 0) 76%);
+  pointer-events: none;
+  z-index: 4;
+  opacity: 0;
+}
+
+.coastal-cover-gate.is-opening .aqua-exit-ripple {
+  animation: aquaBurstOut 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.coastal-cover-gate.is-opening .wave-back {
+  transform: translateY(34%) scaleY(0.8);
+  opacity: 0;
+}
+
+.coastal-cover-gate.is-opening .wave-mid {
+  transform: translateY(42%) scaleY(0.75);
+  opacity: 0;
+}
+
+.coastal-cover-gate.is-opening .wave-front {
+  transform: translateY(50%) scaleY(0.7);
+  opacity: 0;
+}
+
+.coastal-cover-gate.is-opening .coastal-gate-card {
+  transform: translateY(-28px) scale(1.04);
+  opacity: 0;
+}
+
+@keyframes aquaBurstOut {
+  0% {
+    transform: translate(-50%, -50%) scale(0.3);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(48);
+    opacity: 0;
+  }
+}
+
+/* Gate Card */
+.coastal-gate-card {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  max-width: 410px;
+  background: rgba(250, 247, 241, 0.92);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 16px;
+  padding: 26px 26px 28px;
+  text-align: center;
+  box-shadow:
+    0 28px 65px rgba(27, 46, 73, 0.25),
+    0 4px 16px rgba(27, 46, 73, 0.08),
+    inset 0 0 0 1px rgba(93, 123, 163, 0.14);
+  animation: gateCardFloatIn 1.25s cubic-bezier(0.16, 1, 0.3, 1) both;
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
+}
+
+@keyframes gateCardFloatIn {
+  0% {
+    opacity: 0;
+    transform: translateY(34px) scale(0.94);
+    filter: blur(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+.gate-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.gate-mono {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  letter-spacing: 0.14em;
+  color: var(--ink-navy);
+}
+
+.gate-postmark {
+  width: 54px;
+  height: 54px;
+  color: var(--coastal-slate);
+  opacity: 0.85;
+  animation: slowSpin 26s linear infinite;
+}
+
+@keyframes slowSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.gate-kicker {
+  font-size: 0.65rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 6px;
+  animation: gateTextFade 1.2s ease 0.25s both;
+}
+
+.gate-script-names {
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-size: clamp(2.55rem, 8vw, 3.35rem);
+  line-height: 0.96;
+  color: var(--coastal-navy);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 14px;
+  animation: gateTextFade 1.3s ease 0.45s both;
+}
+
+.gate-script-names em {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-style: italic;
+  color: var(--coastal-slate);
+  line-height: 1.1;
+}
+
+@keyframes gateTextFade {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.gate-fluid-mini-frame {
+  position: relative;
+  width: 176px;
+  height: 124px;
+  margin: 0 auto 14px;
+  border-radius: 999px;
+  padding: 5px;
+  background: linear-gradient(135deg, #d7e5f2, #6f8fb6, #faf6ee);
+  box-shadow: 0 12px 26px rgba(41, 67, 102, 0.16);
+  animation: gateTextFade 1.35s ease 0.6s both;
+}
+
+.gate-fluid-ring {
+  position: absolute;
+  inset: -6px;
+  border-radius: 999px;
+  border: 1px dashed rgba(93, 123, 163, 0.45);
+  animation: ringBreathe 4s ease-in-out infinite;
+}
+
+@keyframes ringBreathe {
+  0%, 100% { transform: scale(1); opacity: 0.55; }
+  50% { transform: scale(1.04); opacity: 0.95; }
+}
+
+.gate-mini-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 26%;
+  border-radius: 999px;
+}
+
+.gate-date-line {
+  font-family: var(--font-serif);
+  font-size: 1.02rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  color: var(--coastal-navy);
+}
+
+.gate-venue-line {
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  color: var(--ink-muted);
+  margin-top: 2px;
+  margin-bottom: 16px;
+}
+
+/* Shell Seal Button with Water Ripples */
+.shell-seal-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.btn-shell-seal {
+  position: relative;
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.28s ease;
+}
+
+.btn-shell-seal:hover {
+  transform: scale(1.06);
+}
+
+.btn-shell-seal:active {
+  transform: scale(0.95);
+}
+
+.ripple-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid rgba(93, 123, 163, 0.55);
+  animation: waterRipple 2.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.ripple-ring.r2 {
+  animation-delay: 1.3s;
+}
+
+@keyframes waterRipple {
+  0% { transform: scale(0.92); opacity: 0.85; }
+  100% { transform: scale(1.68); opacity: 0; }
+}
+
+.shell-seal-core {
+  position: relative;
+  z-index: 2;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffffff 0%, #e4edf5 52%, #7796bc 100%);
+  border: 2px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 10px 24px rgba(41, 67, 102, 0.28);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.seal-shell-img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 6px rgba(27, 46, 73, 0.25));
+}
+
+.gate-coral-deco {
+  position: absolute;
+  top: -18px;
+  left: -24px;
+  width: 96px;
+  height: auto;
+  opacity: 0.9;
+  transform: rotate(-16deg);
+  filter: drop-shadow(0 8px 16px rgba(24, 42, 68, 0.22));
+  pointer-events: none;
+}
+
+.gate-starfish-deco {
+  position: absolute;
+  bottom: -14px;
+  right: -18px;
+  width: 66px;
+  height: auto;
+  transform: rotate(18deg);
+  filter: drop-shadow(0 8px 16px rgba(24, 42, 68, 0.26));
+  pointer-events: none;
+}
+
+.gate-open-hint {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.hint-vi {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--coastal-navy);
+}
+
+.hint-en {
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   2. FLOATING DOCK (INTRO REPLAY + AUDIO TOGGLE)
+   ========================================================================== */
+.coastal-floating-dock {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 900;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dock-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 13px;
+  border-radius: 999px;
+  background: rgba(36, 57, 87, 0.88);
+  color: #faf7f2;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(10px);
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  box-shadow: 0 10px 24px rgba(18, 32, 52, 0.28);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.dock-pill-btn:hover {
+  transform: translateY(-2px);
+  background: rgba(36, 57, 87, 0.96);
+}
+
+.audio-disc {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  font-size: 0.78rem;
+}
+
+.dock-audio-btn.is-playing .audio-disc {
+  animation: slowSpin 3.6s linear infinite;
+  background: #b9cadd;
+  color: #1f3350;
+}
+
+/* ==========================================================================
+   3. SECTION 1: HERO PAPER ("MẪU ĐẦU" — IMAGE 2 TOP-LEFT)
+   ========================================================================== */
+.hero-paper-section {
+  background: var(--cream-paper);
+  color: var(--ink-navy);
+  position: relative;
+  overflow: hidden;
+}
+
+.coastal-topbar {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 18px 24px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.topbar-monogram {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-navy);
+  font-weight: 500;
+}
+
+.topbar-monogram span {
+  margin: 0 2px;
+  color: var(--coastal-slate);
+}
+
+.topbar-nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.topbar-nav a {
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  font-weight: 500;
+  color: var(--ink-muted);
+  transition: color 0.2s ease;
+}
+
+.topbar-nav a:hover {
+  color: var(--ink-navy);
+}
+
+.topbar-menu-btn {
+  width: 28px;
+  height: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+}
+
+.topbar-menu-btn span {
+  display: block;
+  width: 100%;
+  height: 1.5px;
+  background: var(--ink-navy);
+  border-radius: 2px;
+}
+
+.mobile-nav-drawer {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 10px 24px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  border-bottom: 1px solid rgba(93, 123, 163, 0.18);
+}
+
+.mobile-nav-drawer[hidden] {
+  display: none;
+}
+
+.mobile-nav-drawer a {
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  color: var(--coastal-navy);
+  font-weight: 500;
+}
+
+.hero-canvas-inner {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 16px 24px 30px;
+  position: relative;
+  text-align: center;
+}
+
+.hero-circular-stamp {
+  position: absolute;
+  top: 22px;
+  right: 26px;
+  width: 92px;
+  height: 92px;
+  color: var(--coastal-slate);
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.hero-names-block {
+  margin: 14px auto 24px;
+}
+
+.hero-script-title {
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-size: clamp(3.3rem, 9.5vw, 4.9rem);
+  line-height: 0.9;
+  color: var(--coastal-navy);
+}
+
+.hero-script-title .name-line {
+  display: block;
+}
+
+.hero-script-title .amp-line {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  font-style: italic;
+  color: var(--coastal-slate);
+  line-height: 1.15;
+}
+
+.hero-sub-kicker {
+  margin-top: 10px;
+  font-family: var(--font-serif);
+  font-size: 0.92rem;
+  letter-spacing: 0.24em;
+  color: var(--ink-navy);
+  font-weight: 500;
+}
+
+/* Taped Postcard Stage */
+.hero-postcard-stage {
+  position: relative;
+  max-width: 390px;
+  margin: 26px auto 34px;
+}
+
+.washi-tape {
+  width: 88px;
+  height: 24px;
+  background: linear-gradient(135deg, rgba(229, 214, 192, 0.85), rgba(212, 194, 168, 0.75));
+  border-left: 1px dashed rgba(155, 136, 108, 0.35);
+  border-right: 1px dashed rgba(155, 136, 108, 0.35);
+  box-shadow: 0 2px 6px rgba(45, 36, 24, 0.12);
+}
+
+.top-tape {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-1.5deg);
+  z-index: 4;
+}
+
+.hero-postcard-frame {
+  background: #ffffff;
+  padding: 13px 13px 18px;
+  border-radius: 2px;
+  transform: rotate(-1.6deg);
+  box-shadow: 0 18px 40px rgba(34, 52, 78, 0.18);
+  position: relative;
+  z-index: 2;
+}
+
+.hero-postcard-img {
+  width: 100%;
+  aspect-ratio: 5 / 4;
+  object-fit: cover;
+  object-position: center 28%;
+}
+
+/* Vintage Lighthouse Stamp overlapping right side of photo */
+.vintage-postage-stamp {
+  position: absolute;
+  right: -24px;
+  top: 26%;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  transform: rotate(3deg);
+  pointer-events: none;
+}
+
+.postmark-waves {
+  width: 64px;
+  height: 36px;
+  margin-right: -20px;
+  z-index: 2;
+  fill: none;
+  stroke: rgba(41, 67, 102, 0.52);
+  stroke-width: 1.25;
+}
+
+.stamp-perforated-box {
+  width: 88px;
+  height: 112px;
+  background: #f8f4ec;
+  padding: 6px;
+  border: 2px dotted rgba(93, 123, 163, 0.6);
+  box-shadow: 0 8px 20px rgba(27, 46, 73, 0.22);
+}
+
+.stamp-inner-art {
+  width: 100%;
+  height: 100%;
+  border: 1px solid rgba(54, 82, 120, 0.45);
+  background: linear-gradient(180deg, #e7eef6 0%, #f9f6ef 100%);
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.stamp-country {
+  font-family: var(--font-serif);
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  color: var(--coastal-navy);
+  font-weight: 600;
+}
+
+.lighthouse-svg {
+  width: 52px;
+  height: 56px;
+}
+
+.stamp-denoms {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-serif);
+  font-size: 0.66rem;
+  color: var(--coastal-navy);
+  font-weight: 600;
+  padding: 0 3px;
+}
+
+/* Real Ivory Scallop Shell, Coral & Pearl on Hero Postcard */
+.hero-coral-branch {
+  position: absolute;
+  left: -58px;
+  top: -18px;
+  width: 145px;
+  height: auto;
+  z-index: 1;
+  transform: rotate(-22deg);
+  opacity: 0.92;
+  filter: drop-shadow(0 10px 18px rgba(34, 52, 78, 0.16));
+  pointer-events: none;
+}
+
+.hero-real-shell {
+  position: absolute;
+  left: -34px;
+  bottom: -30px;
+  width: 108px;
+  height: auto;
+  z-index: 5;
+  transform: rotate(-16deg);
+  filter: drop-shadow(0 12px 22px rgba(34, 52, 78, 0.26));
+  pointer-events: none;
+}
+
+.hero-real-pearl {
+  position: absolute;
+  left: 62px;
+  bottom: -16px;
+  width: 24px;
+  height: 24px;
+  z-index: 6;
+  filter: drop-shadow(0 6px 12px rgba(24, 42, 68, 0.26));
+  pointer-events: none;
+}
+
+.hero-date-footer {
+  margin-top: 8px;
+}
+
+.hero-date-text {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  letter-spacing: 0.2em;
+  color: var(--coastal-navy);
+  font-weight: 500;
+}
+
+.hero-place-text {
+  font-family: var(--font-serif);
+  font-size: 0.92rem;
+  letter-spacing: 0.18em;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+.handdrawn-heart {
+  width: 24px;
+  height: 22px;
+  margin: 10px auto 0;
+  color: var(--coastal-slate);
+}
+
+/* Torn Paper Watercolor Wash Transition */
+.torn-coastal-footer {
+  position: relative;
+  margin-top: 10px;
+}
+
+.torn-paper-edge-svg {
+  display: block;
+  width: 100%;
+  height: 48px;
+}
+
+.torn-watercolor-band {
+  background: linear-gradient(180deg, #b9cadd 0%, #8ea8c6 62%, #5d7ba3 100%);
+  padding: 12px 20px 30px;
+  text-align: center;
+}
+
+.watercolor-handnote {
+  font-family: var(--font-script);
+  font-size: 1.75rem;
+  color: var(--ink-navy);
+  margin-bottom: 12px;
+}
+
+.watercolor-scroll-circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(36, 57, 87, 0.45);
+  color: var(--ink-navy);
+  font-size: 1.05rem;
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.watercolor-scroll-circle:hover {
+  transform: translateY(3px);
+  background: rgba(255, 255, 255, 0.28);
+}
+
+/* Entrance Stagger after Gate Opens */
+body.invitation-opened .hero-names-block {
+  animation: heroRise 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+}
+
+body.invitation-opened .hero-postcard-stage {
+  animation: heroRise 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both;
+}
+
+@keyframes heroRise {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================================
+   4. SHARED CONTAINER & COASTAL BLUE HEADINGS
+   ========================================================================== */
+.coastal-container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 22px;
+}
+
+.section-mini-kicker {
+  font-size: 0.7rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  text-align: center;
+  opacity: 0.82;
+  margin-bottom: 6px;
+}
+
+.coastal-section-heading {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.95rem, 5vw, 2.75rem);
+  text-align: center;
+  line-height: 1.15;
+  margin-bottom: 24px;
+}
+
+/* ==========================================================================
+   5. SECTION 2: CAMEO FRAME & OCEAN GREETING + CALENDAR (IMAGE 1)
+   ========================================================================== */
+.coastal-blue-section {
+  background: var(--coastal-slate);
+  color: var(--ink-on-blue);
+  padding: 46px 0 0;
+  position: relative;
+}
+
+.cameo-showcase-wrap {
+  position: relative;
+  max-width: 340px;
+  margin: 12px auto 46px;
+}
+
+.cameo-oval-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 360 / 280;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  filter: drop-shadow(0 18px 34px rgba(19, 34, 56, 0.34));
+}
+
+.cameo-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+  border-radius: 50%;
+}
+
+.cameo-rococo-rim {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.real-starfish {
+  position: absolute;
+  width: 72px;
+  height: auto;
+  pointer-events: none;
+  z-index: 4;
+  filter: drop-shadow(0 10px 18px rgba(14, 28, 48, 0.34));
+}
+
+.star-top-right {
+  right: -20px;
+  top: -14px;
+  transform: rotate(18deg);
+}
+
+.cameo-real-coral {
+  position: absolute;
+  left: -58px;
+  bottom: -26px;
+  width: 138px;
+  height: auto;
+  z-index: 0;
+  transform: rotate(-18deg);
+  opacity: 0.94;
+  filter: drop-shadow(0 12px 20px rgba(14, 28, 48, 0.28));
+  pointer-events: none;
+}
+
+.cameo-real-coral.flipped {
+  left: auto;
+  right: -54px;
+  bottom: -22px;
+  transform: scaleX(-1) rotate(-14deg);
+}
+
+.star-cameo-second {
+  left: -22px;
+  top: -12px;
+  width: 68px;
+  transform: rotate(-18deg);
+}
+
+/* Ocean Waves Spread Banner */
+.ocean-spread-banner {
+  position: relative;
+  padding: 54px 20px 56px;
+  overflow: hidden;
+}
+
+.ocean-spread-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 40%;
+}
+
+.ocean-spread-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(24, 42, 68, 0.42) 0%, rgba(19, 34, 56, 0.64) 100%);
+}
+
+.ocean-spread-grid {
+  position: relative;
+  z-index: 2;
+  max-width: var(--max-width);
+  margin: 0 auto 30px;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: 24px;
+}
+
+.dear-guests-card {
+  background: #faf6ef;
+  color: var(--ink-navy);
+  padding: 28px 24px 26px;
+  border-radius: 3px;
+  box-shadow: 0 20px 44px rgba(12, 24, 41, 0.36);
+  transform: rotate(-1.5deg);
+  text-align: center;
+  position: relative;
+}
+
+.real-pearl-pin {
+  display: block;
+  width: 18px;
+  height: 18px;
+  margin: 0 auto 10px;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.24));
+}
+
+.spread-real-shell {
+  position: absolute;
+  left: -26px;
+  bottom: -24px;
+  width: 78px;
+  height: auto;
+  transform: rotate(-15deg);
+  filter: drop-shadow(0 10px 18px rgba(12, 24, 41, 0.36));
+  pointer-events: none;
+}
+
+.dear-guests-kicker {
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  color: var(--coastal-slate);
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.dear-guests-quote {
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-size: 1.85rem;
+  line-height: 1.12;
+  color: var(--coastal-navy);
+  margin-bottom: 12px;
+}
+
+.dear-guests-body {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--ink-muted);
+}
+
+.spread-polaroid-cluster {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.tilted-polaroid {
+  position: relative;
+  width: 225px;
+  background: #ffffff;
+  color: var(--ink-navy);
+  padding: 10px 10px 14px;
+  transform: rotate(6deg);
+  box-shadow: 0 18px 38px rgba(12, 24, 41, 0.42);
+}
+
+.mini-tape {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-3deg);
+  width: 62px;
+  height: 18px;
+}
+
+.tilted-polaroid .flip-photo-side img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tilted-polaroid figcaption,
+.polaroid-hand-cap {
+  font-family: var(--font-script);
+  font-size: 1.25rem;
+  text-align: center;
+  margin-top: 6px;
+  color: var(--coastal-navy);
+}
+
+.pearl-shell-ornament {
+  position: absolute;
+  left: -4px;
+  bottom: -10px;
+  display: flex;
+  gap: 8px;
+}
+
+.real-pearl-bead {
+  width: 20px;
+  height: 20px;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.36));
+}
+
+.real-pearl-bead.small {
+  width: 15px;
+  height: 15px;
+  margin-top: 6px;
+}
+
+/* Overlaid Ocean Calendar (Image 1) */
+.ocean-calendar-box {
+  position: relative;
+  z-index: 2;
+  max-width: 340px;
+  margin: 0 auto;
+  padding: 16px 20px;
+  border-radius: 12px;
+  background: rgba(25, 44, 71, 0.45);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+  text-align: center;
+}
+
+.cal-month-label {
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  letter-spacing: 0.24em;
+  margin-bottom: 10px;
+}
+
+.cal-weekdays,
+.cal-days-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  font-size: 0.78rem;
+  align-items: center;
+}
+
+.cal-weekdays {
+  opacity: 0.72;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  margin-bottom: 6px;
+}
+
+.cal-days-grid span {
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cal-wedding-day {
+  position: relative;
+  font-weight: 600;
+}
+
+.cal-wedding-day svg {
+  position: absolute;
+  inset: -3px;
+  width: calc(100% + 6px);
+  height: calc(100% + 6px);
+}
+
+.cal-wedding-day b {
+  position: relative;
+  z-index: 1;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   6. SECTION 3: LOCATION / VENUE COLLAGE (IMAGE 1)
+   ========================================================================== */
+.coastal-location-section {
+  background: #6482aa;
+  color: var(--ink-on-blue);
+  padding: 64px 0 60px;
+  text-align: center;
+}
+
+.location-collage-stage {
+  position: relative;
+  max-width: 410px;
+  height: 310px;
+  margin: 12px auto 26px;
+}
+
+.location-cameo-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 245px;
+  height: 245px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 12px solid rgba(255, 255, 255, 0.2);
+  box-shadow: inset 0 0 28px rgba(24, 42, 68, 0.25);
+}
+
+.loc-polaroid {
+  position: absolute;
+  width: 175px;
+  background: #ffffff;
+  padding: 8px 8px 18px;
+  box-shadow: 0 18px 36px rgba(19, 34, 56, 0.34);
+}
+
+.loc-polaroid .flip-photo-side img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.loc-pol-a {
+  left: 24px;
+  top: 12px;
+  transform: rotate(-8deg);
+  z-index: 2;
+}
+
+.loc-pol-b {
+  right: 26px;
+  top: 28px;
+  transform: rotate(7deg);
+  z-index: 3;
+}
+
+.loc-real-coral {
+  position: absolute;
+  right: -36px;
+  top: -12px;
+  width: 126px;
+  height: auto;
+  z-index: 1;
+  transform: rotate(24deg);
+  opacity: 0.94;
+  filter: drop-shadow(0 12px 22px rgba(18, 33, 55, 0.28));
+  pointer-events: none;
+}
+
+.shell-venue-card {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  z-index: 4;
+  width: 210px;
+  height: 178px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  filter: drop-shadow(0 16px 30px rgba(14, 28, 48, 0.34));
+}
+
+.shell-venue-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.shell-venue-text {
+  position: relative;
+  z-index: 2;
+  color: var(--ink-navy);
+  padding: 18px 22px 24px;
+  background: radial-gradient(ellipse at center, rgba(252, 249, 243, 0.88) 45%, rgba(252, 249, 243, 0) 80%);
+  border-radius: 50%;
+}
+
+.venue-badge-kicker {
+  display: block;
+  font-size: 0.54rem;
+  letter-spacing: 0.18em;
+  color: var(--coastal-slate);
+  font-weight: 700;
+}
+
+.venue-badge-name {
+  font-family: var(--font-script);
+  font-size: 1.65rem;
+  font-weight: 400;
+  color: var(--coastal-navy);
+  line-height: 1.05;
+}
+
+.venue-badge-sub {
+  font-size: 0.68rem;
+  color: var(--ink-muted);
+}
+
+.star-loc {
+  left: 14px;
+  top: 6px;
+  width: 68px;
+  z-index: 5;
+  transform: rotate(-16deg);
+}
+
+.location-address-line {
+  font-family: var(--font-serif);
+  font-size: 1.02rem;
+  color: var(--ink-on-blue-soft);
+  margin-bottom: 18px;
+}
+
+.btn-coastal-cream {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 24px;
+  background: #faf6ef;
+  color: var(--coastal-navy);
+  border-radius: 3px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  box-shadow: 0 10px 24px rgba(18, 33, 55, 0.22);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.btn-coastal-cream:hover {
+  transform: translateY(-2px);
+  background: #ffffff;
+}
+
+/* ==========================================================================
+   7. SECTION 4: SCHEDULE TIMELINE (IMAGE 1)
+   ========================================================================== */
+.coastal-schedule-section {
+  background: var(--coastal-deep);
+  color: var(--ink-on-blue);
+  padding: 18px 0 68px;
+  position: relative;
+}
+
+.schedule-top-wave {
+  display: block;
+  width: 100%;
+  height: 36px;
+  margin-top: -36px;
+  margin-bottom: 24px;
+}
+
+.coastal-timeline {
+  position: relative;
+  max-width: 560px;
+  margin: 26px auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.timeline-center-line {
+  position: absolute;
+  left: 50%;
+  top: 10px;
+  bottom: 10px;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.28);
+  transform: translateX(-50%);
+}
+
+.timeline-row {
+  display: grid;
+  grid-template-columns: 1fr 20px 1fr;
+  align-items: center;
+  gap: 18px;
+  position: relative;
+}
+
+.tl-node-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #faf6ef;
+  border: 2px solid var(--coastal-deep);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.25);
+  justify-self: center;
+  z-index: 2;
+}
+
+.tl-icon-side {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.timeline-row.is-flipped .tl-icon-side {
+  justify-content: flex-start;
+}
+
+.tl-text-side {
+  text-align: left;
+}
+
+.timeline-row.is-flipped .tl-text-side {
+  text-align: right;
+}
+
+.tl-line-icon {
+  width: 46px;
+  height: 46px;
+  color: rgba(250, 246, 239, 0.9);
+}
+
+.tl-time {
+  display: inline-block;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  letter-spacing: 0.14em;
+  color: #dbe5f2;
+  font-weight: 500;
+}
+
+.tl-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.08rem;
+  margin: 2px 0;
+}
+
+.tl-sub {
+  font-size: 0.8rem;
+  color: var(--ink-on-blue-soft);
+}
+
+/* ==========================================================================
+   8. SECTION 5: DRESS CODE — 3 SILK CAMEO SWATCH FRAMES (IMAGE 1)
+   ========================================================================== */
+.coastal-dresscode-section {
+  background: var(--coastal-slate);
+  color: var(--ink-on-blue);
+  padding: 64px 0 54px;
+  text-align: center;
+}
+
+.dresscode-intro {
+  max-width: 480px;
+  margin: -10px auto 30px;
+  font-family: var(--font-serif);
+  font-size: 1.06rem;
+  color: var(--ink-on-blue-soft);
+}
+
+.silk-cameos-grid {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.silk-cameo-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.silk-oval {
+  width: 112px;
+  height: 148px;
+  border-radius: 50%;
+  padding: 7px;
+  border: 4px solid #dce3ec;
+  box-shadow:
+    0 14px 30px rgba(19, 34, 56, 0.34),
+    inset 0 0 0 2px rgba(75, 105, 146, 0.35);
+  overflow: hidden;
+  position: relative;
+}
+
+.silk-drape {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+
+.silk-navy .silk-drape {
+  background:
+    radial-gradient(ellipse at 30% 25%, rgba(120, 152, 198, 0.52) 0%, transparent 52%),
+    repeating-linear-gradient(125deg, #1b2a44 0px, #293e63 14px, #142138 26px, #314b76 38px);
+}
+
+.silk-coastal .silk-drape {
+  background:
+    radial-gradient(ellipse at 35% 30%, rgba(235, 245, 255, 0.56) 0%, transparent 50%),
+    repeating-linear-gradient(130deg, #6283ad 0px, #8daed4 15px, #527098 28px, #a5c0df 42px);
+}
+
+.silk-pearl .silk-drape {
+  background:
+    radial-gradient(ellipse at 32% 28%, rgba(255, 255, 255, 0.85) 0%, transparent 52%),
+    repeating-linear-gradient(128deg, #dcd5c9 0px, #faf7f2 15px, #cec5b7 28px, #f5f0e7 42px);
+}
+
+.silk-label {
+  font-family: var(--font-serif);
+  font-size: 0.94rem;
+  letter-spacing: 0.08em;
+}
+
+/* ==========================================================================
+   9. SECTION 6: WISHES & NOTES WITH PEARLS (IMAGE 1)
+   ========================================================================== */
+.coastal-notes-section {
+  background: #617fa8;
+  color: var(--ink-on-blue);
+  padding: 58px 0 46px;
+  text-align: center;
+}
+
+.notes-pearl-stack {
+  max-width: 480px;
+  margin: 10px auto 38px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.note-line {
+  font-family: var(--font-serif);
+  font-size: 1.06rem;
+  line-height: 1.65;
+  color: var(--ink-on-blue-soft);
+}
+
+.real-pearl-divider {
+  width: 24px;
+  height: 24px;
+  filter: drop-shadow(0 6px 14px rgba(17, 30, 51, 0.34));
+}
+
+.cameo-second {
+  margin-bottom: 10px;
+}
+
+/* ==========================================================================
+   10. SECTION 7: INTERACTIVE RSVP PAPER CARD (IMAGE 1)
+   ========================================================================== */
+.coastal-rsvp-section {
+  background: var(--coastal-slate);
+  color: var(--ink-on-blue);
+  padding: 58px 0 46px;
+}
+
+.coastal-end-footer {
+  margin-top: 52px;
+  padding-top: 26px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  text-align: center;
+  color: var(--ink-on-blue);
+}
+
+.rsvp-paper-card {
+  position: relative;
+  max-width: 460px;
+  margin: 0 auto;
+  background: var(--cream-soft);
+  color: var(--ink-navy);
+  padding: 40px 30px 36px;
+  border-radius: 4px;
+  box-shadow: 0 26px 55px rgba(18, 33, 55, 0.32);
+}
+
+.rsvp-real-coral {
+  position: absolute;
+  right: -52px;
+  top: -26px;
+  width: 132px;
+  height: auto;
+  transform: rotate(22deg);
+  filter: drop-shadow(0 12px 22px rgba(14, 28, 48, 0.26));
+  pointer-events: none;
+  z-index: 0;
+}
+
+.rsvp-real-pearl {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.28));
+  pointer-events: none;
+  z-index: 4;
+}
+
+.rsvp-real-pearl.p-tl { top: -10px; left: 50%; transform: translateX(-50%); }
+.rsvp-real-pearl.p-tr { top: 44%; right: -10px; }
+.rsvp-real-pearl.p-mr { top: 68%; left: -10px; width: 17px; height: 17px; }
+
+.rsvp-real-starfish {
+  position: absolute;
+  left: -34px;
+  bottom: 42px;
+  width: 80px;
+  height: auto;
+  transform: rotate(-18deg);
+  filter: drop-shadow(0 10px 18px rgba(14, 28, 48, 0.34));
+  pointer-events: none;
+  z-index: 4;
+}
+
+.rsvp-real-shell {
+  position: absolute;
+  right: -30px;
+  bottom: 20px;
+  width: 82px;
+  height: auto;
+  transform: rotate(15deg);
+  filter: drop-shadow(0 10px 18px rgba(14, 28, 48, 0.34));
+  pointer-events: none;
+  z-index: 4;
+}
+
+.rsvp-card-kicker {
+  text-align: center;
+  font-size: 0.65rem;
+  letter-spacing: 0.22em;
+  color: var(--coastal-slate);
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.rsvp-card-title {
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 2.15rem;
+  color: var(--coastal-navy);
+  margin-bottom: 22px;
+}
+
+.coastal-rsvp-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.rsvp-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rsvp-field > label,
+.rsvp-group-label {
+  font-family: var(--font-serif);
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--coastal-navy);
+}
+
+.rsvp-field input[type="text"],
+.rsvp-field textarea {
+  width: 100%;
+  border: 1px solid rgba(93, 123, 163, 0.34);
+  background: #ffffff;
+  color: var(--ink-navy);
+  border-radius: 3px;
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 0.88rem;
+}
+
+.rsvp-field input[type="text"]:focus,
+.rsvp-field textarea:focus {
+  outline: 2px solid var(--coastal-slate);
+  border-color: transparent;
+}
+
+.rsvp-checks-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 12px;
+}
+
+.rsvp-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+  cursor: pointer;
+}
+
+.rsvp-option input {
+  accent-color: var(--coastal-slate);
+}
+
+.btn-rsvp-submit {
+  margin-top: 6px;
+  width: 100%;
+  padding: 12px 18px;
+  background: var(--coastal-slate);
+  color: #ffffff;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  border-radius: 3px;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.btn-rsvp-submit:hover {
+  background: var(--coastal-navy);
+  transform: translateY(-1px);
+}
+
+.rsvp-confirm-box {
+  text-align: center;
+  padding: 20px 10px;
+}
+
+.rsvp-confirm-box[hidden] {
+  display: none;
+}
+
+.confirm-icon {
+  font-size: 1.8rem;
+  color: var(--coastal-slate);
+  margin-bottom: 6px;
+}
+
+.rsvp-confirm-box h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.45rem;
+  color: var(--coastal-navy);
+  margin-bottom: 6px;
+}
+
+.rsvp-confirm-box p {
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   11. SECTION 8: TWIN SCALLOP SEASHELL CONTACTS (IMAGE 1)
+   ========================================================================== */
+.coastal-contacts-section {
+  background: var(--coastal-slate);
+  color: var(--ink-on-blue);
+  padding: 24px 0 58px;
+  text-align: center;
+}
+
+.shells-contact-grid {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.seashell-contact-card {
+  position: relative;
+  width: 230px;
+  height: 202px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 16px 28px rgba(18, 33, 55, 0.3));
+}
+
+.seashell-card-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: brightness(1.07) contrast(0.95);
+  pointer-events: none;
+}
+
+.seashell-card-text {
+  position: relative;
+  z-index: 2;
+  color: var(--ink-navy);
+  padding: 16px 22px 24px;
+  background: radial-gradient(ellipse at center, rgba(252, 249, 243, 0.86) 44%, rgba(252, 249, 243, 0) 80%);
+  border-radius: 50%;
+}
+
+.seashell-card-text h3 {
+  font-family: var(--font-script);
+  font-size: 1.8rem;
+  font-weight: 400;
+  color: var(--coastal-navy);
+}
+
+.seashell-card-text p {
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  margin: 2px 0;
+}
+
+.seashell-card-text span {
+  font-size: 0.7rem;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   12. SECTION 9: OCEAN WAVE COUNTDOWN & HEART LOCKET (IMAGE 1)
+   ========================================================================== */
+.coastal-countdown-section {
+  position: relative;
+  padding: 58px 0 64px;
+  color: #ffffff;
+  text-align: center;
+  overflow: hidden;
+}
+
+.countdown-ocean-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 55%;
+}
+
+.countdown-ocean-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(20, 35, 58, 0.56) 0%, rgba(16, 29, 49, 0.74) 100%);
+}
+
+.countdown-inner {
+  position: relative;
+  z-index: 2;
+}
+
+.countdown-kicker {
+  font-size: 0.68rem;
+  letter-spacing: 0.24em;
+  opacity: 0.85;
+  margin-bottom: 6px;
+}
+
+.countdown-digits-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 30px;
+}
+
+.cd-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 52px;
+}
+
+.cd-unit b {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 6vw, 2.9rem);
+  font-weight: 400;
+  line-height: 1;
+}
+
+.cd-unit span {
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  opacity: 0.76;
+  margin-top: 4px;
+}
+
+.cd-dot {
+  font-style: normal;
+  font-size: 1.5rem;
+  opacity: 0.6;
+  margin-bottom: 14px;
+}
+
+/* Twin Silver Heart Locket */
+.heart-locket-stage {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  filter: drop-shadow(0 18px 34px rgba(8, 16, 30, 0.55));
+}
+
+.locket-wing {
+  width: 112px;
+  height: 112px;
+  border-radius: 50% 50% 42% 42%;
+  border: 6px solid #e4e8ef;
+  box-shadow: inset 0 0 12px rgba(24, 42, 68, 0.28);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.locket-left {
+  background: linear-gradient(145deg, #f3f5f8 0%, #d4dbe4 100%);
+  color: var(--coastal-navy);
+  transform: rotate(-8deg);
+}
+
+.locket-left span {
+  font-family: var(--font-script);
+  font-size: 1.55rem;
+}
+
+.locket-left small {
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  color: var(--ink-muted);
+}
+
+.locket-hinge {
+  width: 8px;
+  height: 36px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #ffffff, #b4becb, #ffffff);
+}
+
+.locket-right {
+  transform: rotate(8deg);
+  background: #ffffff;
+  padding: 0;
+}
+
+.locket-right .flip-photo-side img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ==========================================================================
+   13. SECTION 10: WEDDING PHOTO ALBUM & LIGHTBOX
+   ========================================================================== */
+.coastal-album-section {
+  background: var(--coastal-slate);
+  color: var(--ink-on-blue);
+  padding: 62px 0 48px;
+  text-align: center;
+  overflow: hidden;
+}
+
+.album-container-rel {
+  position: relative;
+}
+
+.album-real-starfish {
+  position: absolute;
+  right: 12px;
+  top: -16px;
+  width: 72px;
+  height: auto;
+  transform: rotate(15deg);
+  filter: drop-shadow(0 10px 18px rgba(14, 28, 48, 0.32));
+  pointer-events: none;
+}
+
+.album-real-shell {
+  position: absolute;
+  left: 10px;
+  top: 12px;
+  width: 74px;
+  height: auto;
+  transform: rotate(-14deg);
+  filter: drop-shadow(0 10px 18px rgba(14, 28, 48, 0.32));
+  pointer-events: none;
+}
+
+.album-real-coral {
+  position: absolute;
+  right: -28px;
+  bottom: 24px;
+  width: 120px;
+  height: auto;
+  transform: rotate(-16deg);
+  opacity: 0.9;
+  filter: drop-shadow(0 10px 18px rgba(14, 28, 48, 0.26));
+  pointer-events: none;
+}
+
+.album-subtitle {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  color: var(--ink-on-blue-soft);
+  margin: -12px auto 18px;
+  max-width: 520px;
+}
+
+.album-actions-bar {
+  margin-bottom: 28px;
+}
+
+.btn-album-toggle-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 20px;
+  border-radius: 999px;
+  background: rgba(250, 246, 239, 0.16);
+  color: #faf7f2;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.btn-album-toggle-all:hover {
+  background: rgba(250, 246, 239, 0.28);
+  transform: translateY(-1px);
+}
+
+.coastal-album-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.album-flip-card {
+  position: relative;
+  background: #ffffff;
+  color: var(--ink-navy);
+  padding: 10px 10px 14px;
+  border-radius: 2px;
+  box-shadow: 0 16px 32px rgba(17, 30, 51, 0.26);
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
+  text-align: center;
+  cursor: pointer;
+}
+
+.album-flip-card:nth-child(odd) { transform: rotate(-1.4deg); }
+.album-flip-card:nth-child(even) { transform: rotate(1.4deg); }
+
+.album-flip-card:hover {
+  transform: translateY(-5px) rotate(0deg) scale(1.015);
+  box-shadow: 0 22px 42px rgba(17, 30, 51, 0.36);
+}
+
+.album-tape {
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 56px;
+  height: 16px;
+  z-index: 6;
+}
+
+.album-card-caption {
+  display: block;
+  margin-top: 9px;
+  font-family: var(--font-serif);
+  font-size: 0.88rem;
+  letter-spacing: 0.06em;
+  color: var(--coastal-navy);
+}
+
+/* ==========================================================================
+   3D HIDDEN-TO-REVEALED FLIP PHOTO SYSTEM
+   ========================================================================== */
+.coastal-flip-trigger {
+  cursor: pointer;
+  user-select: none;
+}
+
+.auto-flip-card {
+  user-select: none;
+}
+
+.flip-stage {
+  position: relative;
+  width: 100%;
+  perspective: 1100px;
+}
+
+.flip-stage.ratio-5x4 { aspect-ratio: 5 / 4; }
+.flip-stage.ratio-4x5 { aspect-ratio: 4 / 5; }
+.flip-stage.ratio-4x44 { aspect-ratio: 4 / 4.4; }
+.flip-stage.ratio-4x46 { aspect-ratio: 4 / 4.6; }
+
+.flip-stage.oval-stage {
+  width: 92%;
+  height: 90%;
+}
+
+.flip-stage.locket-stage {
+  width: 100%;
+  height: 100%;
+}
+
+.flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.coastal-flip-trigger.is-revealed .flip-inner,
+.auto-flip-card.is-revealed .flip-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-auto-pill {
+  display: inline-block;
+  font-size: 0.72rem;
+  color: var(--coastal-slate);
+  opacity: 0.75;
+}
+
+.flip-auto-pill.sm { font-size: 0.64rem; }
+.flip-auto-pill.xs { font-size: 0.56rem; }
+
+.flip-face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+}
+
+.flip-cover-side {
+  background:
+    radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.85) 0%, rgba(242, 236, 224, 0.96) 100%);
+  border: 1px solid rgba(93, 123, 163, 0.25);
+  box-shadow: inset 0 0 0 6px #faf6ef, inset 0 0 0 7px rgba(93, 123, 163, 0.16);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 12px;
+  text-align: center;
+}
+
+.flip-cover-side.compact {
+  padding: 10px 10px;
+  gap: 6px;
+}
+
+.flip-cover-side.mini {
+  padding: 8px 8px;
+  gap: 5px;
+}
+
+.flip-cover-side.oval-cover {
+  border-radius: 50%;
+  padding: 18px 22px;
+  gap: 6px;
+}
+
+.flip-cover-side.locket-cover {
+  border-radius: 50% 50% 42% 42%;
+  padding: 6px;
+  gap: 4px;
+}
+
+.flip-card-tag {
+  font-size: 0.56rem;
+  letter-spacing: 0.22em;
+  color: var(--coastal-slate);
+  font-weight: 600;
+}
+
+.flip-starfish-img {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 14px rgba(34, 52, 78, 0.24));
+  transition: transform 0.35s ease;
+}
+
+.coastal-flip-trigger:hover .flip-starfish-img {
+  transform: scale(1.07) rotate(6deg);
+}
+
+.flip-starfish-img.sm {
+  width: 56px;
+  height: 56px;
+}
+
+.flip-starfish-img.xs {
+  width: 44px;
+  height: 44px;
+}
+
+.flip-wish-quote {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.88rem;
+  line-height: 1.35;
+  color: var(--coastal-navy);
+  max-width: 92%;
+}
+
+.flip-wish-quote.sm {
+  font-size: 0.78rem;
+  line-height: 1.28;
+}
+
+.flip-wish-quote.xs {
+  font-size: 0.68rem;
+  line-height: 1.22;
+}
+
+.flip-tap-pill {
+  display: inline-block;
+  margin-top: 2px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(93, 123, 163, 0.14);
+  color: var(--coastal-navy);
+  font-size: 0.55rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+}
+
+.flip-tap-pill.sm {
+  font-size: 0.5rem;
+  padding: 3px 8px;
+}
+
+.flip-tap-pill.xs {
+  font-size: 0.46rem;
+  padding: 2px 7px;
+}
+
+.flip-photo-side {
+  transform: rotateY(180deg);
+  background: #e9eff6;
+}
+
+.flip-photo-side.oval-photo {
+  border-radius: 50%;
+}
+
+.flip-photo-side img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 24%;
+}
+
+.btn-zoom-photo {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  z-index: 4;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(24, 42, 68, 0.76);
+  color: #ffffff;
+  font-size: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.2s ease;
+}
+
+.coastal-flip-trigger.is-revealed .btn-zoom-photo {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.btn-zoom-photo:hover {
+  transform: scale(1.1);
+  background: var(--coastal-navy);
+}
+
+.coastal-end-footer {
+  margin-top: 52px;
+  padding-top: 26px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.footer-monogram {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  letter-spacing: 0.16em;
+}
+
+.footer-signoff {
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.8;
+  margin-top: 4px;
+}
+
+/* Lightbox Dialog */
+.coastal-lightbox {
+  border: none;
+  background: rgba(16, 29, 49, 0.94);
+  color: #ffffff;
+  max-width: 100vw;
+  max-height: 100dvh;
+  width: 100vw;
+  height: 100dvh;
+  margin: 0;
+  padding: 24px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.coastal-lightbox[open] {
+  display: flex;
+}
+
+.coastal-lightbox::backdrop {
+  background: rgba(12, 22, 38, 0.85);
+}
+
+.lb-figure {
+  max-width: min(86vw, 680px);
+  max-height: 84dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.lb-figure img {
+  max-height: 74dvh;
+  width: auto;
+  border: 8px solid #ffffff;
+  border-radius: 2px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+.lb-figure figcaption {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  letter-spacing: 0.08em;
+}
+
+.lb-close,
+.lb-nav {
+  position: fixed;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  font-size: 1.35rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lb-close { top: 18px; right: 18px; font-size: 1rem; }
+.lb-prev { left: 16px; top: 50%; transform: translateY(-50%); }
+.lb-next { right: 16px; top: 50%; transform: translateY(-50%); }
+
+/* Toast */
+.coastal-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translate(-50%, 16px);
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--coastal-navy);
+  color: #faf7f2;
+  font-size: 0.8rem;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.3);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 9990;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.coastal-toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ==========================================================================
+   14. RESPONSIVE MOBILE ADJUSTMENTS
+   ========================================================================== */
+@media (max-width: 720px) {
+  .topbar-nav {
+    display: none;
+  }
+
+  .hero-circular-stamp {
+    width: 74px;
+    height: 74px;
+    top: 12px;
+    right: 12px;
+  }
+
+  .hero-postcard-stage {
+    max-width: 300px;
+  }
+
+  .vintage-postage-stamp {
+    right: -12px;
+    transform: rotate(3deg) scale(0.84);
+  }
+
+  .hero-coral-branch {
+    left: -34px;
+    top: -12px;
+    width: 105px;
+  }
+
+  .hero-real-shell {
+    left: -18px;
+    bottom: -22px;
+    width: 82px;
+  }
+
+  .hero-real-pearl {
+    left: 48px;
+    bottom: -10px;
+    width: 20px;
+    height: 20px;
+  }
+
+  .ocean-spread-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .location-collage-stage {
+    max-width: 320px;
+    height: 290px;
+  }
+
+  .loc-polaroid {
+    width: 148px;
+  }
+
+  .loc-pol-a { left: 6px; }
+  .loc-pol-b { right: 6px; }
+
+  .loc-real-coral {
+    right: -18px;
+    width: 92px;
+  }
+
+  .coastal-album-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+
+  .album-flip-card .flip-cover-side {
+    padding: 8px 8px;
+    gap: 4px;
+  }
+
+  .album-flip-card .flip-starfish-img {
+    width: 48px;
+    height: 48px;
+  }
+
+  .album-flip-card .flip-wish-quote {
+    font-size: 0.72rem;
+    line-height: 1.24;
+  }
+
+  .album-flip-card .flip-tap-pill {
+    font-size: 0.46rem;
+    padding: 2px 7px;
+  }
+
+  .album-real-starfish {
+    width: 52px;
+    right: 6px;
+  }
+
+  .album-real-shell {
+    width: 54px;
+    left: 6px;
+  }
+
+  .rsvp-paper-card {
+    padding: 34px 20px 30px;
+  }
+
+  .rsvp-real-coral {
+    right: -24px;
+    width: 96px;
+  }
+
+  .rsvp-real-starfish {
+    left: -14px;
+    width: 58px;
+  }
+
+  .rsvp-real-shell {
+    right: -12px;
+    width: 60px;
+  }
+
+  .rsvp-checks-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .coastal-floating-dock {
+    right: 10px;
+    bottom: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aqua-caustic-glow,
+  .fluid-wave,
+  .aqua-blob,
+  .aqua-pearls-drift span,
+  .gate-postmark,
+  .gate-fluid-ring,
+  .ripple-ring,
+  .coastal-gate-card,
+  .dock-audio-btn.is-playing .audio-disc {
+    animation: none !important;
+  }
+}

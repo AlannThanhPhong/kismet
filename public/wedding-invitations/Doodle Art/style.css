@@ -1604,10 +1604,10 @@ html.force-open .ks-music-toggle {
 
   .ks-layout-container {
     max-width: 960px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 28px;
-    align-items: start;
+    display: block;
+    column-count: 2;
+    column-gap: 28px;
+    column-fill: balance;
   }
 
   .ks-global-footer {
@@ -1615,12 +1615,14 @@ html.force-open .ks-music-toggle {
   }
 
   .ks-column {
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
+    display: contents;
   }
 
   .ks-card {
+    display: inline-block;
+    width: 100%;
+    margin: 0 0 24px;
+    break-inside: avoid;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
   }
 
@@ -1633,6 +1635,6 @@ html.force-open .ks-music-toggle {
 @media (min-width: 1200px) {
   .ks-layout-container {
     max-width: 1020px;
-    gap: 36px;
+    column-gap: 36px;
   }
 }
