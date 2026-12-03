@@ -58,6 +58,17 @@ function normalizeInvitationCode(rawCode: string) {
   ) {
     return "template7";
   }
+  if (
+    decoded === "template8" ||
+    decoded === "template-8" ||
+    decoded === "Template số 8" ||
+    decoded === "Template so 8" ||
+    decoded === "template-so-8" ||
+    decoded === "monochrome-photobooth" ||
+    decoded === "photobooth"
+  ) {
+    return "template8";
+  }
   return decoded;
 }
 
@@ -118,7 +129,9 @@ export default async function InvitationPage({ params }: Props) {
                   ? "Template%20s%E1%BB%91%206"
                   : code === "template7"
                     ? "template7"
-                    : code;
+                    : code === "template8"
+                      ? "Template%20s%E1%BB%91%208"
+                      : code;
     const revision =
       code === "20260612-QSMA"
         ? "?v=20261114-qsma-cut-song"
@@ -141,8 +154,10 @@ export default async function InvitationPage({ params }: Props) {
                     : code === "tuscany-editorial"
                       ? "?v=20261024-tuscany-v1"
                       : code === "template7"
-                        ? "?v=20261203-coastal-v4"
-                        : "";
+                        ? "?v=20261203-coastal-v6"
+                        : code === "template8"
+                          ? "?v=20261203-mono-v1"
+                          : "";
     return (
       <CustomizedInvitationFrame
         code={code}

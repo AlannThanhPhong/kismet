@@ -69,8 +69,17 @@ export const EXACT_TEMPLATES: ExactTemplateConfig[] = [
     coupleName: "Anastasia & Dmitry",
     badge: "TEMPLATE N° 07 · AMALFI COAST",
     iframeSrc: "/wedding-invitations/template7/index.html",
-    defaultMusicSrc: "/music/wedding/ido.mp3",
-    defaultMusicTitle: "IDO",
+    defaultMusicSrc: "/wedding-invitations/template7/music/ocean-of-us.weba",
+    defaultMusicTitle: "Ocean of Us",
+  },
+  {
+    code: "template8",
+    name: "MONOCHROME PHOTOBOOTH",
+    coupleName: "Maya & Eric",
+    badge: "TEMPLATE N° 08 · MONOCHROME",
+    iframeSrc: "/wedding-invitations/Template%20s%E1%BB%91%208/index.html",
+    defaultMusicSrc: "/wedding-invitations/Template%20s%E1%BB%91%208/music/i-think-they-call-this-love.mp3",
+    defaultMusicTitle: "I Think They Call This Love — Matthew Ifield",
   },
 ];
 
@@ -109,7 +118,15 @@ export function getExactTemplateByCode(rawCode?: string | null): ExactTemplateCo
                     decoded === "coastal-serenity" ||
                     decoded === "coastal"
                   ? "template7"
-                  : decoded;
+                  : decoded === "template8" ||
+                      decoded === "template-8" ||
+                      decoded === "Template số 8" ||
+                      decoded === "Template so 8" ||
+                      decoded === "template-so-8" ||
+                      decoded === "monochrome-photobooth" ||
+                      decoded === "photobooth"
+                    ? "template8"
+                    : decoded;
   return EXACT_TEMPLATES.find((t) => t.code === normalized) || EXACT_TEMPLATES[0];
 }
 
@@ -430,6 +447,10 @@ export function applyCustomizationsToDoc(
       if (coastalAudioLabel) {
         coastalAudioLabel.textContent = !audio.paused ? overrides.musicTitle : `${overrides.musicTitle} · Off`;
       }
+      const monoAudioLabel = doc.getElementById("mono-audio-label");
+      if (monoAudioLabel) {
+        monoAudioLabel.textContent = !audio.paused ? overrides.musicTitle : `${overrides.musicTitle} · Off`;
+      }
     }
   }
 }
@@ -458,6 +479,7 @@ export function setTemplateCoverGateVisibility(doc: Document, showCoverGate: boo
       body.is-locked .coq-main,
       body.invitation-closed .korea-main,
       body.invitation-closed .coastal-main,
+      body.invitation-closed .mono-main,
       .invitation-shell.is-hidden {
         opacity: 1 !important;
         transform: none !important;
@@ -469,6 +491,7 @@ export function setTemplateCoverGateVisibility(doc: Document, showCoverGate: boo
       #coquette-cover-gate,
       #korea-cover-gate,
       #coastal-cover-gate,
+      #photobooth-cover-gate,
       .typewriter-intro-overlay,
       #typewriter-intro {
         display: none !important;
@@ -484,9 +507,12 @@ export function setTemplateCoverGateVisibility(doc: Document, showCoverGate: boo
       diaryGate.classList.remove("is-opening", "is-opened");
       doc.body.classList.add("is-locked");
     }
-    const koreaGate = doc.getElementById("korea-cover-gate") || doc.getElementById("coastal-cover-gate");
+    const koreaGate =
+      doc.getElementById("korea-cover-gate") ||
+      doc.getElementById("coastal-cover-gate") ||
+      doc.getElementById("photobooth-cover-gate");
     if (koreaGate) {
-      koreaGate.classList.remove("is-opening", "is-opened");
+      koreaGate.classList.remove("is-opening", "is-opened", "is-printing");
       koreaGate.style.display = "flex";
       doc.body.classList.remove("invitation-opened");
       doc.body.classList.add("invitation-closed");

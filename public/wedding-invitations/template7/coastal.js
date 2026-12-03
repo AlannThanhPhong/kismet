@@ -38,7 +38,7 @@ document.addEventListener('DOMContentLoaded', () => {
     audioToggleBtn.classList.toggle('is-playing', playing);
     audioToggleBtn.setAttribute('aria-pressed', String(playing));
     if (audioLabel) {
-      const songTitle = weddingMusic.getAttribute('data-song-title') || 'IDO';
+      const songTitle = weddingMusic.getAttribute('data-song-title') || 'Ocean of Us';
       audioLabel.textContent = playing ? songTitle : `${songTitle} · Off`;
     }
   }
@@ -163,7 +163,7 @@ document.addEventListener('DOMContentLoaded', () => {
     audioToggleBtn.addEventListener('click', () => {
       if (weddingMusic.paused) {
         startMusic();
-        showToast('♪ Playing IDO');
+        showToast('♪ Playing Ocean of Us');
       } else {
         weddingMusic.pause();
         updateAudioUi();
@@ -376,4 +376,35 @@ document.addEventListener('DOMContentLoaded', () => {
     if (e.key === 'ArrowLeft') renderLightboxPhoto(activePhotoIdx - 1);
     if (e.key === 'ArrowRight') renderLightboxPhoto(activePhotoIdx + 1);
   });
+
+  // ---------------------------------------------------------------------------
+  // 9. UNDERWATER DEEP-SEA AIR BUBBLES GENERATOR
+  // ---------------------------------------------------------------------------
+  function populateBubbles(container, count) {
+    if (!container) return;
+    const frag = document.createDocumentFragment();
+    for (let i = 0; i < count; i++) {
+      const bubble = document.createElement('span');
+      bubble.className = 'sea-bubble';
+      const size = 6 + ((i * 7) % 18); // 6px..23px varied bubbles
+      const left = ((i * 37 + 11) % 94) + 3; // 3%..97%
+      const dur = 8.5 + ((i * 3) % 8); // 8.5s..15.5s
+      const delay = -((i * 1.9) % 14);
+      const sway = (i % 2 === 0 ? 1 : -1) * (10 + (i % 14));
+      const alpha = (0.42 + ((i % 5) * 0.1)).toFixed(2);
+
+      bubble.style.width = `${size}px`;
+      bubble.style.height = `${size}px`;
+      bubble.style.left = `${left}%`;
+      bubble.style.setProperty('--dur', `${dur}s`);
+      bubble.style.setProperty('--delay', `${delay}s`);
+      bubble.style.setProperty('--sway', `${sway}px`);
+      bubble.style.setProperty('--alpha', alpha);
+      frag.appendChild(bubble);
+    }
+    container.appendChild(frag);
+  }
+
+  populateBubbles(document.querySelector('.gate-bubbles'), 18);
+  populateBubbles(document.getElementById('undersea-bubbles-layer'), 28);
 });

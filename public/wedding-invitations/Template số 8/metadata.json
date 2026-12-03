@@ -1,0 +1,21 @@
+{
+  "templateNumber": 8,
+  "name": "Monochrome Photobooth",
+  "tags": ["Minimalist", "Monochrome", "Modern", "Animated"],
+  "couple": {
+    "bride": "Maya",
+    "groom": "Eric",
+    "monogram": "M & E"
+  },
+  "date": "2026-09-19",
+  "venue": {
+    "name": "White Pavilion Yacht Club",
+    "address": "11A Harbor Promenade",
+    "country": "Milan · Lake District"
+  },
+  "music": {
+    "title": "I Think They Call This Love — Matthew Ifield",
+    "src": "music/i-think-they-call-this-love.mp3",
+    "fallbackSrc": "/music/wedding/city-of-stars-may-finally-come-true.mp3"
+  }
+}

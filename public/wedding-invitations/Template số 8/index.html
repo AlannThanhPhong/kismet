@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#42060d" />
+  <title>Maya &amp; Eric — Monochrome Photobooth Wedding Invitation</title>
+  <meta
+    name="description"
+    content="A special wedding invitation from Maya &amp; Eric · September 19, 2026 · Monochrome Minimalist Editorial."
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css?v=20261203-mono-v1" />
+  <script src="photobooth.js?v=20261203-mono-v1" defer></script>
+</head>
+<body class="invitation-closed">
+  <!-- Background Music: I Think They Call This Love (Matthew Ifield) with graceful fallback -->
+  <audio
+    id="wedding-music"
+    src="music/i-think-they-call-this-love.mp3"
+    data-fallback-src="/music/wedding/city-of-stars-may-finally-come-true.mp3"
+    data-song-title="I Think They Call This Love"
+    preload="auto"
+    loop
+  ></audio>
+
+  <!-- Camera Shutter Flash Overlay during Photobooth Print -->
+  <div class="shutter-flash" id="shutter-flash" aria-hidden="true"></div>
+
+  <!-- =========================================================================
+       OPENING GATE — BLACK & WHITE PHOTOBOOTH DISPENSER (IMAGE 3)
+       Click slot / strip -> Prints out 4-frame B&W strip -> Opens invitation
+       ========================================================================= -->
+  <section
+    class="photobooth-cover-gate"
+    id="photobooth-cover-gate"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Maya and Eric Photobooth Wedding Invitation"
+  >
+    <div class="pb-gate-inner">
+      <p class="pb-kicker">A SPECIAL MAIL IS COMING FROM</p>
+      <h1 class="pb-couple-script">Maya &amp; Eric</h1>
+
+      <!-- Recessed Chrome Photobooth Slot & B&W Strip Stage -->
+      <div class="pb-machine-stage">
+        <button
+          type="button"
+          class="pb-slot-trigger"
+          id="pb-open-btn"
+          aria-label="Tap to print black and white photobooth strip and open invitation"
+        >
+          <!-- Brushed Metallic Chrome Frame -->
+          <div class="pb-chrome-bezel">
+            <div class="pb-slot-cavity">
+              <div class="pb-slot-lip" aria-hidden="true"></div>
+
+              <!-- 4-Frame B&W Photobooth Strip (Prints Downward Out of Slot!) -->
+              <div class="pb-strip-paper" id="pb-strip-paper">
+                <div class="pb-frame">
+                  <img src="images/photo_2026-12-03_16-00-47.jpg" alt="Maya and Eric close-up under lace veil" />
+                </div>
+                <div class="pb-frame">
+                  <img src="images/photo_2026-12-03_16-00-39.jpg" alt="Maya and Eric smiling together" />
+                </div>
+                <div class="pb-frame">
+                  <img src="images/photo_2026-12-03_16-00-36.jpg" alt="Maya and Eric silhouette with flowing veil" />
+                </div>
+                <div class="pb-frame">
+                  <img src="images/photo_2026-11-30_18-11-51.jpg" alt="Maya bridal portrait in black and white" />
+                </div>
+                <div class="pb-strip-footer">
+                  <span>MAYA &amp; ERIC</span>
+                  <small>19 · 09 · 2026</small>
+                </div>
+              </div>
+
+              <!-- Play Triangle Indicator before Clicking -->
+              <div class="pb-play-badge" id="pb-play-badge" aria-hidden="true">
+                <span class="pb-play-triangle"></span>
+              </div>
+            </div>
+          </div>
+        </button>
+
+        <p class="pb-status-line" id="pb-status-line">TAP TO OPEN</p>
+        <p class="pb-music-note">♪ <em>I Think They Call This Love</em> · Matthew Ifield</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Floating Controls (Replay Photobooth + Vinyl Audio Disc) -->
+  <div class="mono-floating-dock" id="mono-floating-dock">
+    <button
+      type="button"
+      class="dock-pill-btn"
+      id="btn-replay-photobooth"
+      title="Replay Photobooth print animation"
+      aria-label="Replay Photobooth animation"
+    >
+      <span aria-hidden="true">↻</span>
+      <span>Photobooth</span>
+    </button>
+    <button
+      type="button"
+      class="dock-pill-btn dock-audio-pill"
+      id="btn-dock-audio"
+      aria-label="Toggle music"
+      aria-pressed="false"
+    >
+      <span class="dock-vinyl-dot" aria-hidden="true">♪</span>
+      <span id="mono-audio-label">I Think They Call This Love</span>
+    </button>
+  </div>
+
+  <!-- =========================================================================
+       MAIN INVITATION — MINIMALIST MONOCHROME EDITORIAL (IMAGES 1 & 2)
+       ========================================================================= -->
+  <main class="mono-main" id="mono-main">
+
+    <!-- Top Running Marquee Banner (Image 1 Top) -->
+    <div class="top-marquee-bar" aria-hidden="true">
+      <div class="marquee-track">
+        <span>INVITING YOU TO OUR WEDDING</span><i>·</i>
+        <span>19 SEPTEMBER 2026</span><i>·</i>
+        <span>MAYA &amp; ERIC</span><i>·</i>
+        <span>INVITING YOU TO OUR WEDDING</span><i>·</i>
+        <span>19 SEPTEMBER 2026</span><i>·</i>
+        <span>MAYA &amp; ERIC</span><i>·</i>
+        <span>INVITING YOU TO OUR WEDDING</span><i>·</i>
+        <span>19 SEPTEMBER 2026</span><i>·</i>
+        <span>MAYA &amp; ERIC</span><i>·</i>
+      </div>
+    </div>
+
+    <!-- =======================================================================
+         SECTION 1: HERO — MONOGRAM, TWIN HEART LOCKETS & FRAMED B&W PORTRAIT
+         ======================================================================= -->
+    <section class="mono-hero-section" id="hero">
+      <div class="mono-sheet">
+        <div class="hero-date-pair">
+          <span>19.09</span>
+          <span>2026</span>
+        </div>
+
+        <!-- Script Monogram (Image 2 Top) -->
+        <div class="hero-monogram-block">
+          <div class="monogram-letters">
+            <span>M</span>
+            <em class="monogram-and">and</em>
+            <span>E</span>
+          </div>
+        </div>
+
+        <!-- Hand-Drawn Ribbon Bow with Twin Heart Portraits (Image 1) -->
+        <div class="ribbon-hearts-lockets">
+          <svg class="ribbon-bow-svg" viewBox="0 0 220 74" aria-hidden="true">
+            <path d="M110 34 C94 12 68 8 60 22 C54 32 76 40 110 34 Z" fill="none" stroke="#6a0f1f" stroke-width="1.6" />
+            <path d="M110 34 C126 12 152 8 160 22 C166 32 144 40 110 34 Z" fill="none" stroke="#6a0f1f" stroke-width="1.6" />
+            <path d="M110 34 C92 48 82 60 72 70 M110 34 C128 48 138 60 148 70" fill="none" stroke="#6a0f1f" stroke-width="1.5" stroke-linecap="round" />
+            <circle cx="110" cy="34" r="4" fill="#6a0f1f" />
+          </svg>
+          <div class="twin-heart-frames">
+            <figure class="heart-sketch-frame left">
+              <img src="images/photo_2026-11-30_18-11-51.jpg" alt="Maya black and white portrait" />
+            </figure>
+            <figure class="heart-sketch-frame right">
+              <img src="images/photo_2026-12-03_16-00-42.jpg" alt="Eric black and white portrait" />
+            </figure>
+          </div>
+        </div>
+
+        <!-- Editorial Couple Names -->
+        <h2 class="hero-couple-serif">
+          <span>MAYA</span>
+          <em class="serif-amp">&amp;</em>
+          <span>ERIC</span>
+        </h2>
+
+        <!-- Framed Monochrome Portrait with Wavy Burgundy Border (Image 2) -->
+        <div class="wavy-portrait-wrap">
+          <figure class="wavy-portrait-box">
+            <img
+              src="images/photo_2026-12-03_16-00-47.jpg"
+              alt="Maya and Eric intimate black and white portrait under bridal veil"
+              class="mono-bw-img"
+            />
+          </figure>
+          <svg class="wavy-border-svg" viewBox="0 0 320 380" preserveAspectRatio="none" aria-hidden="true">
+            <path
+              d="M14,18 Q55,6 96,18 T176,18 T256,18 T306,18 Q314,68 304,118 T306,218 T304,318 T306,364 Q256,374 206,364 T116,364 T14,364 Q6,304 16,244 T14,134 T14,18 Z"
+              fill="none"
+              stroke="#6a0f1f"
+              stroke-width="1.7"
+              stroke-linecap="round"
+            />
+          </svg>
+        </div>
+
+        <!-- =====================================================================
+             VINYL RECORD MUSIC PLAYER (IMAGE 1)
+             ===================================================================== -->
+        <div class="vinyl-player-widget">
+          <div class="vinyl-sleeve-stack">
+            <div class="sleeve-art-card">
+              <!-- Minimalist Botanical Line Art -->
+              <svg viewBox="0 0 120 120" class="sleeve-floral-svg" aria-hidden="true">
+                <path d="M24 96 C46 72 60 54 78 24" fill="none" stroke="#222" stroke-width="1.2" />
+                <path d="M48 68 C32 58 28 42 44 38 C54 42 54 58 48 68 Z" fill="none" stroke="#222" stroke-width="1.1" />
+                <path d="M62 52 C74 40 94 42 92 56 C86 64 70 60 62 52 Z" fill="none" stroke="#222" stroke-width="1.1" />
+                <path d="M74 30 C70 16 84 10 92 20 C90 30 80 34 74 30 Z" fill="none" stroke="#222" stroke-width="1.1" />
+              </svg>
+              <div class="volume-sketch-icons" aria-hidden="true">
+                <span>♪+</span>
+                <span>♪−</span>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              class="vinyl-disc-btn"
+              id="btn-vinyl-play"
+              aria-label="Play or pause I Think They Call This Love by Matthew Ifield"
+              aria-pressed="false"
+            >
+              <span class="vinyl-grooves" aria-hidden="true"></span>
+              <span class="vinyl-center-label">
+                <span class="vinyl-play-glyph" id="vinyl-play-glyph">▶</span>
+              </span>
+            </button>
+          </div>
+          <p class="vinyl-caption">TURN ON MUSIC</p>
+          <p class="vinyl-track-name"><em>I Think They Call This Love</em> · Matthew Ifield</p>
+        </div>
+
+        <!-- Champagne Tower Line-Art Sketch (Image 1) -->
+        <div class="champagne-tower-sketch" aria-hidden="true">
+          <svg viewBox="0 0 220 200" class="sketch-svg">
+            <!-- Pouring bottle & stream -->
+            <path d="M168 18 L122 36 L116 26 L160 8 Z" fill="none" stroke="#6a0f1f" stroke-width="1.3" />
+            <path d="M118 33 Q108 50 110 66" fill="none" stroke="#6a0f1f" stroke-width="1.2" stroke-dasharray="2 2" />
+            <!-- Top glass -->
+            <path d="M96 68 L124 68 L110 86 Z M110 86 L110 104 M101 104 L119 104" fill="none" stroke="#6a0f1f" stroke-width="1.2" />
+            <!-- Middle row 2 glasses -->
+            <path d="M74 106 L102 106 L88 124 Z M88 124 L88 142 M79 142 L97 142" fill="none" stroke="#6a0f1f" stroke-width="1.2" />
+            <path d="M118 106 L146 106 L132 124 Z M132 124 L132 142 M123 142 L141 142" fill="none" stroke="#6a0f1f" stroke-width="1.2" />
+            <!-- Bottom row 3 glasses -->
+            <path d="M52 144 L80 144 L66 162 Z M66 162 L66 180 M57 180 L75 180" fill="none" stroke="#6a0f1f" stroke-width="1.2" />
+            <path d="M96 144 L124 144 L110 162 Z M110 162 L110 180 M101 180 L119 180" fill="none" stroke="#6a0f1f" stroke-width="1.2" />
+            <path d="M140 144 L168 144 L154 162 Z M154 162 L154 180 M145 180 L163 180" fill="none" stroke="#6a0f1f" stroke-width="1.2" />
+          </svg>
+        </div>
+
+        <!-- Greeting + Week Strip + Scalloped Calendar (Images 1 & 2) -->
+        <div class="friends-greeting-block">
+          <h3 class="mono-section-title">FRIENDS &amp; FAMILY!</h3>
+          <p class="mono-body-copy">
+            If you are reading this, you hold a very special place in our hearts. We said “Yes” to forever and warmly invite you to celebrate our wedding day by our side.
+          </p>
+        </div>
+
+        <!-- Day of Love Horizontal Week Strip (Image 2) -->
+        <div class="day-of-love-strip">
+          <p class="script-sub-heading">Day of Love</p>
+          <div class="week-strip-grid">
+            <div><small>MON</small><span>14</span></div>
+            <div><small>TUE</small><span>15</span></div>
+            <div><small>WED</small><span>16</span></div>
+            <div><small>THU</small><span>17</span></div>
+            <div><small>FRI</small><span>18</span></div>
+            <div class="is-wedding-heart">
+              <small>SAT</small>
+              <span class="heart-day-badge">
+                <svg viewBox="0 0 36 32" aria-hidden="true">
+                  <path d="M18 30 C12 24 2 16 3 8 C4 2.5 11 1.5 18 8 C25 1.5 32 2.5 33 8 C34 16 24 24 18 30 Z" fill="#8b1424" />
+                </svg>
+                <b>19</b>
+              </span>
+            </div>
+            <div><small>SUN</small><span>20</span></div>
+          </div>
+          <p class="script-month-label">September</p>
+        </div>
+
+        <!-- Scalloped Arch Full Month Calendar (Image 1) -->
+        <div class="scalloped-calendar-card" aria-label="September 2026 Calendar">
+          <p class="cal-heading">SEPTEMBER 2026</p>
+          <div class="cal-grid-head">
+            <span>MO</span><span>TU</span><span>WE</span><span>TH</span><span>FR</span><span>SA</span><span>SU</span>
+          </div>
+          <div class="cal-grid-days">
+            <span class="muted">31</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span>
+            <span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span>
+            <span>14</span><span>15</span><span>16</span><span>17</span><span>18</span>
+            <span class="cal-heart-cell">
+              <svg viewBox="0 0 36 32" aria-hidden="true">
+                <path d="M18 30 C12 24 2 16 3 8 C4 2.5 11 1.5 18 8 C25 1.5 32 2.5 33 8 C34 16 24 24 18 30 Z" fill="#7a1120" />
+              </svg>
+              <b>19</b>
+            </span>
+            <span>20</span>
+            <span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span>
+            <span>28</span><span>29</span><span>30</span><span class="muted">1</span><span class="muted">2</span><span class="muted">3</span><span class="muted">4</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECTION 2: WHERE WE MEET & BANQUET TABLE SKETCH (IMAGES 1 & 2)
+         ======================================================================= -->
+    <section class="mono-venue-section" id="venue">
+      <div class="mono-sheet">
+        <h2 class="mono-section-title">WHERE WE MEET</h2>
+
+        <!-- Long Banquet Table Line-Art Illustration (Image 1) -->
+        <div class="banquet-sketch-wrap" aria-hidden="true">
+          <svg viewBox="0 0 320 130" class="sketch-svg">
+            <!-- String lights overhead -->
+            <path d="M14 16 Q90 38 165 18 T306 20" fill="none" stroke="#3c1b22" stroke-width="0.9" />
+            <circle cx="58" cy="25" r="2.2" fill="#6a0f1f" />
+            <circle cx="112" cy="27" r="2.2" fill="#6a0f1f" />
+            <circle cx="195" cy="23" r="2.2" fill="#6a0f1f" />
+            <circle cx="255" cy="24" r="2.2" fill="#6a0f1f" />
+            <!-- Banquet Tablecloth -->
+            <path d="M40 58 L260 58 L272 108 L28 108 Z" fill="none" stroke="#222" stroke-width="1.3" />
+            <line x1="40" y1="58" x2="260" y2="58" stroke="#6a0f1f" stroke-width="1.2" />
+            <!-- Floral vases & candles on table -->
+            <path d="M88 58 L88 44 M82 48 L94 48 M150 58 L150 40 M144 46 L156 46 M212 58 L212 45" stroke="#6a0f1f" stroke-width="1.1" />
+            <!-- Chairs -->
+            <path d="M56 76 L56 116 M74 76 L74 116 M112 76 L112 116 M130 76 L130 116 M174 76 L174 116 M192 76 L192 116 M232 76 L232 116 M250 76 L250 116" stroke="#222" stroke-width="1" />
+          </svg>
+        </div>
+
+        <!-- Curly Ribbon Frame Venue Card (Image 2) -->
+        <div class="curly-venue-box">
+          <svg class="curly-frame-svg" viewBox="0 0 320 230" preserveAspectRatio="none" aria-hidden="true">
+            <path
+              d="M22,22 C12,8 34,4 32,20 L288,20 C286,4 308,8 298,22 L298,208 C308,222 286,226 288,210 L32,210 C34,226 12,222 22,208 Z"
+              fill="none"
+              stroke="#141414"
+              stroke-width="1.4"
+            />
+          </svg>
+          <p class="script-sub-heading">The Venue</p>
+          <p class="venue-name-line">WHITE PAVILION YACHT CLUB</p>
+          <p class="venue-addr-line">11A Harbor Promenade, Lake Como, Italy</p>
+          <a
+            href="https://maps.google.com/?q=Lake+Como+Italy"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-mono-burgundy"
+          >
+            HOW TO GET THERE?
+          </a>
+        </div>
+
+        <!-- Candlelight Dinner Centerpiece Sketch (Image 1) -->
+        <div class="candles-sketch-wrap" aria-hidden="true">
+          <svg viewBox="0 0 220 150" class="sketch-svg">
+            <ellipse cx="110" cy="112" rx="74" ry="22" fill="none" stroke="#6a0f1f" stroke-width="1.1" />
+            <rect x="84" y="42" width="6" height="52" fill="none" stroke="#6a0f1f" stroke-width="1.1" />
+            <rect x="116" y="28" width="7" height="66" fill="none" stroke="#6a0f1f" stroke-width="1.1" />
+            <rect x="144" y="48" width="6" height="46" fill="none" stroke="#6a0f1f" stroke-width="1.1" />
+            <path d="M87 30 C90 35 90 39 87 41 C84 39 84 35 87 30 Z" fill="#6a0f1f" />
+            <path d="M119.5 16 C122.5 21 122.5 25 119.5 27 C116.5 25 116.5 21 119.5 16 Z" fill="#6a0f1f" />
+            <path d="M147 36 C150 41 150 45 147 47 C144 45 144 41 147 36 Z" fill="#6a0f1f" />
+            <circle cx="96" cy="108" r="14" fill="none" stroke="#222" stroke-width="1" />
+            <circle cx="132" cy="104" r="11" fill="none" stroke="#222" stroke-width="1" />
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECTION 3: DAY TIMELINE WITH HEART MARKER & LINE ART (IMAGES 1 & 2)
+         ======================================================================= -->
+    <section class="mono-timeline-section" id="schedule">
+      <div class="mono-sheet">
+        <h2 class="mono-section-title">DAY TIMELINE</h2>
+        <p class="script-sub-heading">Wedding Schedule</p>
+
+        <div class="mono-timeline-rail">
+          <div class="rail-line" aria-hidden="true"></div>
+
+          <div class="rail-row">
+            <div class="rail-icon">
+              <svg viewBox="0 0 44 44" aria-hidden="true">
+                <path d="M11 16 L33 16 L22 29 Z M22 29 L22 38 M15 38 L29 38" fill="none" stroke="#6a0f1f" stroke-width="1.2" />
+              </svg>
+            </div>
+            <div class="rail-time">14:30</div>
+            <div class="rail-heart-dot" aria-hidden="true">♥</div>
+            <div class="rail-label">WELCOME RECEPTION</div>
+          </div>
+
+          <div class="rail-row">
+            <div class="rail-icon">
+              <svg viewBox="0 0 44 44" aria-hidden="true">
+                <circle cx="17" cy="24" r="8" fill="none" stroke="#6a0f1f" stroke-width="1.2" />
+                <circle cx="27" cy="24" r="8" fill="none" stroke="#6a0f1f" stroke-width="1.2" />
+              </svg>
+            </div>
+            <div class="rail-time">15:30</div>
+            <div class="rail-dot" aria-hidden="true"></div>
+            <div class="rail-label">CEREMONY</div>
+          </div>
+
+          <div class="rail-row">
+            <div class="rail-icon">
+              <svg viewBox="0 0 44 44" aria-hidden="true">
+                <ellipse cx="22" cy="24" rx="14" ry="8" fill="none" stroke="#6a0f1f" stroke-width="1.2" />
+                <circle cx="22" cy="24" r="4" fill="none" stroke="#6a0f1f" stroke-width="1.1" />
+              </svg>
+            </div>
+            <div class="rail-time">16:30</div>
+            <div class="rail-dot" aria-hidden="true"></div>
+            <div class="rail-label">BANQUET DINNER</div>
+          </div>
+
+          <div class="rail-row">
+            <div class="rail-icon">
+              <svg viewBox="0 0 44 44" aria-hidden="true">
+                <rect x="11" y="25" width="22" height="10" rx="1.5" fill="none" stroke="#6a0f1f" stroke-width="1.2" />
+                <rect x="15" y="16" width="14" height="9" rx="1.5" fill="none" stroke="#6a0f1f" stroke-width="1.2" />
+                <line x1="22" y1="10" x2="22" y2="16" stroke="#6a0f1f" stroke-width="1.2" />
+              </svg>
+            </div>
+            <div class="rail-time">21:00</div>
+            <div class="rail-dot" aria-hidden="true"></div>
+            <div class="rail-label">WEDDING CAKE</div>
+          </div>
+
+          <div class="rail-row">
+            <div class="rail-icon">
+              <svg viewBox="0 0 44 44" aria-hidden="true">
+                <path d="M10 22 L22 11 L34 22 L34 36 L10 36 Z" fill="none" stroke="#6a0f1f" stroke-width="1.2" />
+              </svg>
+            </div>
+            <div class="rail-time">23:00</div>
+            <div class="rail-dot" aria-hidden="true"></div>
+            <div class="rail-label">EVENING FINALE</div>
+          </div>
+        </div>
+
+        <!-- Ribbon Bow Frame Note (Image 2 Bottom-Right) -->
+        <div class="ceremony-wish-box">
+          <p class="script-sub-heading">Champagne &amp; Wishes</p>
+          <p class="mono-body-copy">
+            A thoughtful gesture we would cherish is a bottle of your favorite vintage wine, inscribed with a note to open on our first anniversary.
+          </p>
+          <p class="love-quote-accent">
+            “Love is when two souls become one — when two hearts turn into home.”
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECTION 4: MONOCHROME DRESS CODE & B&W GALLERY (ALL 8 PHOTOS)
+         ======================================================================= -->
+    <section class="mono-gallery-section" id="gallery">
+      <div class="mono-sheet">
+        <h2 class="mono-section-title">DRESS CODE</h2>
+        <p class="mono-body-copy">
+          Monochrome Minimalist · Please join us in shades of jet black, pure ivory, and warm charcoal.
+        </p>
+
+        <div class="mono-swatches-row" aria-label="Dress code palette">
+          <span class="mono-swatch s-black" title="Jet Black"></span>
+          <span class="mono-swatch s-charcoal" title="Charcoal"></span>
+          <span class="mono-swatch s-ivory" title="Pure Ivory"></span>
+          <span class="mono-swatch s-oxblood" title="Oxblood Accent"></span>
+        </div>
+
+        <h2 class="mono-section-title gallery-heading">MONOCHROME MOMENTS</h2>
+        <p class="mono-sub-note">Click any photograph to view full frame.</p>
+
+        <div class="mono-gallery-grid">
+          <button type="button" class="mono-photo-card" data-lb-index="0">
+            <img src="images/photo_2026-12-03_16-00-47.jpg" alt="Couple portrait beneath embroidered lace veil" class="mono-bw-img" />
+            <span>01 · Veil Silhouette</span>
+          </button>
+
+          <button type="button" class="mono-photo-card" data-lb-index="1">
+            <img src="images/photo_2026-11-30_18-11-51.jpg" alt="Maya bridal portrait on wooden boat" class="mono-bw-img" />
+            <span>02 · The Bride</span>
+          </button>
+
+          <button type="button" class="mono-photo-card" data-lb-index="2">
+            <img src="images/photo_2026-12-03_16-00-53.jpg" alt="Eric adjusting cufflinks in white tuxedo" class="mono-bw-img" />
+            <span>03 · The Groom</span>
+          </button>
+
+          <button type="button" class="mono-photo-card" data-lb-index="3">
+            <img src="images/photo_2026-12-03_16-00-36.jpg" alt="Couple embracing beneath flowing white veil" class="mono-bw-img" />
+            <span>04 · Wind &amp; Veil</span>
+          </button>
+
+          <button type="button" class="mono-photo-card" data-lb-index="4">
+            <img src="images/photo_2026-12-03_16-00-39.jpg" alt="Intimate smiling close-up under bridal veil" class="mono-bw-img" />
+            <span>05 · Quiet Laughter</span>
+          </button>
+
+          <button type="button" class="mono-photo-card" data-lb-index="5">
+            <img src="images/photo_2026-12-03_16-00-42.jpg" alt="Groom smiling while adjusting black bow tie" class="mono-bw-img" />
+            <span>06 · Bow Tie</span>
+          </button>
+
+          <button type="button" class="mono-photo-card" data-lb-index="6">
+            <img src="images/photo_2026-12-03_16-00-50.jpg" alt="Close-up of groom tuxedo lapel boutonniere" class="mono-bw-img" />
+            <span>07 · Boutonniere</span>
+          </button>
+
+          <button type="button" class="mono-photo-card" data-lb-index="7">
+            <img src="images/photo_2026-12-03_16-00-31.jpg" alt="Couple joyful street portrait in monochrome" class="mono-bw-img" />
+            <span>08 · City Joy</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECTION 5: MINIMALIST RSVP CARD (AT THE BOTTOM)
+         ======================================================================= -->
+    <section class="mono-rsvp-section" id="rsvp">
+      <div class="mono-sheet">
+        <div class="mono-rsvp-box">
+          <p class="rsvp-kicker">KINDLY REPLY BY AUGUST 25, 2026</p>
+          <h2 class="mono-section-title">RSVP</h2>
+
+          <form class="mono-rsvp-form" id="mono-rsvp-form">
+            <label class="mono-field">
+              <span>Full Name</span>
+              <input id="rsvp-name" type="text" placeholder="e.g. Sophia &amp; Lucas" required />
+            </label>
+
+            <div class="mono-field">
+              <span>Attendance</span>
+              <div class="mono-radios">
+                <label><input type="radio" name="attending" value="yes" checked /> Joyfully accepts</label>
+                <label><input type="radio" name="attending" value="no" /> Regretfully declines</label>
+              </div>
+            </div>
+
+            <label class="mono-field">
+              <span>A Note for Maya &amp; Eric</span>
+              <textarea id="rsvp-note" rows="2" placeholder="Song request, dietary note, or warm wish..."></textarea>
+            </label>
+
+            <button type="submit" class="btn-mono-burgundy full">CONFIRM ATTENDANCE</button>
+          </form>
+
+          <div class="mono-rsvp-done" id="mono-rsvp-done" hidden>
+            <span class="done-heart">♥</span>
+            <h3>Thank You for Your Reply</h3>
+            <p id="mono-rsvp-summary">We look forward to celebrating with you on September 19, 2026.</p>
+          </div>
+        </div>
+
+        <footer class="mono-end-footer">
+          <p class="footer-mono">M &amp; E</p>
+          <p class="footer-sub">MAYA &amp; ERIC · 19.09.2026</p>
+        </footer>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Monochrome Lightbox -->
+  <dialog class="mono-lightbox" id="mono-lightbox" aria-label="Enlarged black and white photograph">
+    <button type="button" class="lb-close" id="lb-close" aria-label="Close">✕</button>
+    <button type="button" class="lb-nav lb-prev" id="lb-prev" aria-label="Previous">‹</button>
+    <figure class="lb-figure">
+      <img src="" alt="" id="lb-img" data-kismet-skip="true" />
+      <figcaption id="lb-caption"></figcaption>
+    </figure>
+    <button type="button" class="lb-nav lb-next" id="lb-next" aria-label="Next">›</button>
+  </dialog>
+
+  <div class="mono-toast" id="mono-toast" role="status" aria-live="polite"></div>
+</body>
+</html>

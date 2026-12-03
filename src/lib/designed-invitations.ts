@@ -74,6 +74,15 @@ export const designedInvitations = [
     coverImage: "/wedding-invitations/template7/images/photo_2026-10-22_16-13-38.jpg",
   },
   {
+    code: "template8",
+    slug: "template8",
+    displayTitle: "MONOCHROME PHOTOBOOTH · MAYA & ERIC",
+    couple: { partnerOne: "Maya", partnerTwo: "Eric" },
+    event: { date: "2026-09-19T15:30:00.000Z", venue: "White Pavilion Yacht Club", address: "11A Harbor Promenade, Lake Como, Italy" },
+    template: "template8",
+    coverImage: "/wedding-invitations/Template%20s%E1%BB%91%208/images/photo_2026-12-03_16-00-47.jpg",
+  },
+  {
     code: "20260323-NDNL",
     slug: "20260323-NDNL",
     displayTitle: "LOVE AT FIRST SIGHT · YÊU TỪ CÁI NHÌN ĐẦU TIÊN",
