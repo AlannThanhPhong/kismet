@@ -63,6 +63,15 @@ export const EXACT_TEMPLATES: ExactTemplateConfig[] = [
     defaultMusicSrc: "/wedding-invitations/Template%20s%E1%BB%91%206/music/city-of-stars.mp3",
     defaultMusicTitle: "City of Stars (Acoustic)",
   },
+  {
+    code: "template7",
+    name: "COASTAL SERENITY",
+    coupleName: "Anastasia & Dmitry",
+    badge: "TEMPLATE N° 07 · AMALFI COAST",
+    iframeSrc: "/wedding-invitations/template7/index.html",
+    defaultMusicSrc: "/music/wedding/ido.mp3",
+    defaultMusicTitle: "IDO",
+  },
 ];
 
 export function getExactTemplateByCode(rawCode?: string | null): ExactTemplateConfig {
@@ -92,7 +101,15 @@ export function getExactTemplateByCode(rawCode?: string | null): ExactTemplateCo
                   decoded === "Template so 6" ||
                   decoded === "template-so-6"
                 ? "tuscany-editorial"
-                : decoded;
+                : decoded === "template7" ||
+                    decoded === "template-7" ||
+                    decoded === "Template số 7" ||
+                    decoded === "Template so 7" ||
+                    decoded === "template-so-7" ||
+                    decoded === "coastal-serenity" ||
+                    decoded === "coastal"
+                  ? "template7"
+                  : decoded;
   return EXACT_TEMPLATES.find((t) => t.code === normalized) || EXACT_TEMPLATES[0];
 }
 
@@ -409,6 +426,10 @@ export function applyCustomizationsToDoc(
       if (koreaAudioLabel) {
         koreaAudioLabel.textContent = `♪ ${overrides.musicTitle}`;
       }
+      const coastalAudioLabel = doc.getElementById("coastal-audio-label");
+      if (coastalAudioLabel) {
+        coastalAudioLabel.textContent = !audio.paused ? overrides.musicTitle : `${overrides.musicTitle} · Off`;
+      }
     }
   }
 }
@@ -436,6 +457,7 @@ export function setTemplateCoverGateVisibility(doc: Document, showCoverGate: boo
       body.is-locked .french-parchment-sheet,
       body.is-locked .coq-main,
       body.invitation-closed .korea-main,
+      body.invitation-closed .coastal-main,
       .invitation-shell.is-hidden {
         opacity: 1 !important;
         transform: none !important;
@@ -446,6 +468,7 @@ export function setTemplateCoverGateVisibility(doc: Document, showCoverGate: boo
       #french-cover-gate,
       #coquette-cover-gate,
       #korea-cover-gate,
+      #coastal-cover-gate,
       .typewriter-intro-overlay,
       #typewriter-intro {
         display: none !important;
@@ -461,9 +484,11 @@ export function setTemplateCoverGateVisibility(doc: Document, showCoverGate: boo
       diaryGate.classList.remove("is-opening", "is-opened");
       doc.body.classList.add("is-locked");
     }
-    const koreaGate = doc.getElementById("korea-cover-gate");
+    const koreaGate = doc.getElementById("korea-cover-gate") || doc.getElementById("coastal-cover-gate");
     if (koreaGate) {
       koreaGate.classList.remove("is-opening", "is-opened");
+      koreaGate.style.display = "flex";
+      doc.body.classList.remove("invitation-opened");
       doc.body.classList.add("invitation-closed");
     }
   }

@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#5d7ba3" />
+  <title>Anastasia &amp; Dmitry — Coastal Wedding Invitation · Amalfi Coast</title>
+  <meta
+    name="description"
+    content="You are warmly invited to celebrate the coastal wedding of Anastasia &amp; Dmitry · June 21, 2025 · Amalfi Coast, Italy."
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css?v=20261203-coastal-v4" />
+  <script src="coastal.js?v=20261203-coastal-v4" defer></script>
+</head>
+<body class="invitation-closed">
+  <!-- Background Music -->
+  <audio
+    id="wedding-music"
+    src="/music/wedding/ido.mp3"
+    data-song-title="IDO"
+    preload="auto"
+    loop
+  ></audio>
+
+  <!-- Subtle Paper Grain Texture -->
+  <div class="paper-grain-overlay" aria-hidden="true"></div>
+
+  <!-- =========================================================================
+       OPENING ANIMATION GATE — AQUA FLUID COASTAL ENTRANCE
+       Auto-plays fluid watercolor & ocean tide animation; tap to enter card
+       ========================================================================= -->
+  <section
+    class="coastal-cover-gate"
+    id="coastal-cover-gate"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Anastasia and Dmitry Wedding Invitation Cover"
+  >
+    <!-- Animated Aqua Fluid Layers -->
+    <div class="aqua-fluid-stage" aria-hidden="true">
+      <div class="aqua-caustic-glow glow-a"></div>
+      <div class="aqua-caustic-glow glow-b"></div>
+      <div class="aqua-caustic-glow glow-c"></div>
+
+      <svg class="fluid-wave wave-back" viewBox="0 0 1440 900" preserveAspectRatio="none">
+        <path d="M0,180 C280,90 480,290 760,210 C1040,130 1220,260 1440,170 L1440,900 L0,900 Z" />
+      </svg>
+
+      <svg class="fluid-wave wave-mid" viewBox="0 0 1440 900" preserveAspectRatio="none">
+        <path d="M0,340 C320,440 520,240 840,350 C1120,440 1280,280 1440,360 L1440,900 L0,900 Z" />
+      </svg>
+
+      <svg class="fluid-wave wave-front" viewBox="0 0 1440 900" preserveAspectRatio="none">
+        <path d="M0,560 C240,480 540,660 820,540 C1100,420 1290,590 1440,510 L1440,900 L0,900 Z" />
+      </svg>
+
+      <div class="aqua-blob blob-1"></div>
+      <div class="aqua-blob blob-2"></div>
+      <div class="aqua-blob blob-3"></div>
+
+      <div class="aqua-pearls-drift">
+        <span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span>
+      </div>
+    </div>
+
+    <div class="aqua-exit-ripple" id="aqua-exit-ripple" aria-hidden="true"></div>
+
+    <!-- Floating Animated Cover Card -->
+    <div class="coastal-gate-card" id="coastal-gate-card">
+      <img src="assets/coral-ivory.png" alt="" class="gate-coral-deco" aria-hidden="true" data-kismet-skip="true" />
+      <img src="assets/starfish-ivory.png" alt="" class="gate-starfish-deco" aria-hidden="true" data-kismet-skip="true" />
+
+      <div class="gate-top-row">
+        <span class="gate-mono">A / D</span>
+        <div class="gate-postmark" aria-hidden="true">
+          <svg viewBox="0 0 90 90">
+            <circle cx="45" cy="45" r="40" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2.5 2" />
+            <circle cx="45" cy="45" r="29" fill="none" stroke="currentColor" stroke-width="0.8" />
+            <text x="45" y="42" text-anchor="middle" font-size="11" font-family="Cormorant Garamond, serif" letter-spacing="1.5">AD</text>
+            <text x="45" y="54" text-anchor="middle" font-size="6.5" font-family="Plus Jakarta Sans, sans-serif" letter-spacing="1.2">06·21·25</text>
+          </svg>
+        </div>
+      </div>
+
+      <p class="gate-kicker">SAVE THE DATE · WEDDING INVITATION</p>
+
+      <h1 class="gate-script-names">
+        <span>Anastasia</span>
+        <em>&amp;</em>
+        <span>Dmitry</span>
+      </h1>
+
+      <div class="gate-fluid-mini-frame">
+        <div class="gate-fluid-ring" aria-hidden="true"></div>
+        <img
+          src="images/coastal-horizon-upright.jpg"
+          alt="Anastasia and Dmitry by the ocean horizon"
+          class="gate-mini-photo"
+        />
+      </div>
+
+      <p class="gate-date-line">JUNE 21, 2025</p>
+      <p class="gate-venue-line">AMALFI COAST, ITALY</p>
+
+      <!-- Interactive Real Scallop Shell Seal Button -->
+      <div class="shell-seal-wrap">
+        <button
+          type="button"
+          class="btn-shell-seal"
+          id="coastal-open-btn"
+          aria-label="Open Coastal Wedding Invitation"
+        >
+          <span class="ripple-ring r1" aria-hidden="true"></span>
+          <span class="ripple-ring r2" aria-hidden="true"></span>
+          <span class="shell-seal-core">
+            <img
+              src="assets/seashell-ivory.png"
+              alt=""
+              class="seal-shell-img"
+              aria-hidden="true"
+              data-kismet-skip="true"
+            />
+          </span>
+        </button>
+      </div>
+
+      <p class="gate-open-hint">
+        <span class="hint-vi">TAP THE SHELL SEAL TO OPEN</span>
+        <span class="hint-en">Enter our coastal celebration · ♪ Plays <em>IDO</em></span>
+      </p>
+    </div>
+  </section>
+
+  <!-- Floating Audio & Intro Replay Dock -->
+  <div class="coastal-floating-dock" id="coastal-floating-dock">
+    <button
+      type="button"
+      class="dock-pill-btn dock-replay-btn"
+      id="btn-replay-intro"
+      title="Replay Aqua Fluid opening animation"
+      aria-label="Replay opening animation"
+    >
+      <span aria-hidden="true">↻</span>
+      <span>Intro</span>
+    </button>
+    <button
+      type="button"
+      class="dock-pill-btn dock-audio-btn"
+      id="btn-audio-toggle"
+      aria-label="Toggle wedding background music"
+      aria-pressed="false"
+    >
+      <span class="audio-disc" aria-hidden="true">♪</span>
+      <span id="coastal-audio-label">IDO</span>
+    </button>
+  </div>
+
+  <!-- =========================================================================
+       MAIN INVITATION CONTENT (.coastal-main)
+       Every photograph starts concealed behind a colored starfish & wish card;
+       tap to flip and reveal the photo.
+       ========================================================================= -->
+  <main class="coastal-main" id="coastal-main">
+
+    <!-- =======================================================================
+         SECTION 1: HERO — EXACT "MẪU ĐẦU" (IMAGE 2 TOP-LEFT)
+         ======================================================================= -->
+    <section class="hero-paper-section" id="hero">
+      <header class="coastal-topbar">
+        <a href="#hero" class="topbar-monogram" aria-label="Anastasia and Dmitry Monogram">A<span>/</span>D</a>
+        <nav class="topbar-nav" aria-label="Invitation sections">
+          <a href="#our-story">OUR STORY</a>
+          <a href="#details">DETAILS</a>
+          <a href="#schedule">SCHEDULE</a>
+          <a href="#rsvp">RSVP</a>
+        </nav>
+        <button type="button" class="topbar-menu-btn" id="btn-mobile-nav" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </header>
+
+      <div class="mobile-nav-drawer" id="mobile-nav-drawer" hidden>
+        <a href="#our-story">OUR STORY</a>
+        <a href="#details">DETAILS &amp; VENUE</a>
+        <a href="#schedule">SCHEDULE</a>
+        <a href="#dresscode">DRESS CODE</a>
+        <a href="#rsvp">RSVP</a>
+        <a href="#album">PHOTO ALBUM</a>
+      </div>
+
+      <div class="hero-canvas-inner">
+        <div class="hero-circular-stamp" aria-hidden="true">
+          <svg viewBox="0 0 120 120">
+            <defs>
+              <path id="stamp-arc-top" d="M 20,60 A 40,40 0 1,1 100,60" />
+              <path id="stamp-arc-bot" d="M 100,60 A 40,40 0 1,1 20,60" />
+            </defs>
+            <circle cx="60" cy="60" r="53" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 2.5" />
+            <circle cx="60" cy="60" r="35" fill="none" stroke="currentColor" stroke-width="0.9" />
+            <text font-size="8.2" font-family="Plus Jakarta Sans, sans-serif" letter-spacing="2.2" fill="currentColor">
+              <textPath href="#stamp-arc-top" startOffset="50%" text-anchor="middle">06 · 21 · 25</textPath>
+            </text>
+            <text font-size="7.4" font-family="Plus Jakarta Sans, sans-serif" letter-spacing="1.8" fill="currentColor">
+              <textPath href="#stamp-arc-bot" startOffset="50%" text-anchor="middle">AMALFI COAST</textPath>
+            </text>
+            <text x="60" y="65" text-anchor="middle" font-size="16" font-family="Cormorant Garamond, serif" font-weight="500" fill="currentColor">AD</text>
+          </svg>
+        </div>
+
+        <div class="hero-names-block">
+          <h1 class="hero-script-title">
+            <span class="name-line">Anastasia</span>
+            <span class="amp-line">&amp;</span>
+            <span class="name-line">Dmitry</span>
+          </h1>
+          <p class="hero-sub-kicker">WE'RE GETTING MARRIED!</p>
+        </div>
+
+        <!-- Taped Coastal Postcard Flip Card + Vintage Stamp + Real Shell + Real Coral -->
+        <div class="hero-postcard-stage">
+          <div class="washi-tape top-tape" aria-hidden="true"></div>
+
+          <img
+            src="assets/coral-ivory.png"
+            alt=""
+            class="hero-coral-branch"
+            aria-hidden="true"
+            data-kismet-skip="true"
+          />
+
+          <div class="hero-postcard-frame auto-flip-card" data-auto-delay="220">
+            <div class="flip-stage ratio-5x4">
+              <div class="flip-inner">
+                <!-- Initial Hidden Side: Coastal Blue Starfish + English Wish -->
+                <div class="flip-face flip-cover-side">
+                  <span class="flip-card-tag">POSTCARD N° 01</span>
+                  <img
+                    src="assets/starfish-color-blue.png"
+                    alt=""
+                    class="flip-starfish-img"
+                    aria-hidden="true"
+                    data-kismet-skip="true"
+                  />
+                  <p class="flip-wish-quote">
+                    “May our love run as deep and timeless as the Amalfi sea.”
+                  </p>
+                  <span class="flip-auto-pill">✦</span>
+                </div>
+
+                <!-- Revealed Photo Side -->
+                <div class="flip-face flip-photo-side">
+                  <img
+                    src="images/coastal-horizon-upright.jpg"
+                    alt="Anastasia and Dmitry gazing at each other by the Amalfi sea"
+                    class="hero-postcard-img"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="vintage-postage-stamp" aria-hidden="true">
+            <svg class="postmark-waves" viewBox="0 0 110 46">
+              <path d="M2 10 Q18 2 34 10 T66 10 T98 10" />
+              <path d="M2 20 Q18 12 34 20 T66 20 T98 20" />
+              <path d="M2 30 Q18 22 34 30 T66 30 T98 30" />
+              <path d="M2 40 Q18 32 34 40 T66 40 T98 40" />
+            </svg>
+            <div class="stamp-perforated-box">
+              <div class="stamp-inner-art">
+                <span class="stamp-country">ITALIA</span>
+                <svg viewBox="0 0 60 66" class="lighthouse-svg">
+                  <rect x="24" y="18" width="12" height="30" fill="#6d89ab" opacity="0.22" />
+                  <path d="M26 18 L34 18 L36 48 L24 48 Z" fill="none" stroke="#365278" stroke-width="1.3" />
+                  <polygon points="24,18 30,8 36,18" fill="#365278" opacity="0.8" />
+                  <line x1="16" y1="13" x2="22" y2="14" stroke="#365278" stroke-width="1" />
+                  <line x1="38" y1="14" x2="44" y2="13" stroke="#365278" stroke-width="1" />
+                  <path d="M8 52 Q20 46 32 52 T54 52" fill="none" stroke="#4d6d96" stroke-width="1.3" />
+                  <path d="M12 58 Q24 53 36 58 T52 58" fill="none" stroke="#6d89ab" stroke-width="1.1" />
+                </svg>
+                <div class="stamp-denoms">
+                  <span>50</span>
+                  <span>50</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <img
+            src="assets/seashell-ivory.png"
+            alt=""
+            class="hero-real-shell"
+            aria-hidden="true"
+            data-kismet-skip="true"
+          />
+
+          <img
+            src="assets/pearl-natural.png"
+            alt=""
+            class="hero-real-pearl"
+            aria-hidden="true"
+            data-kismet-skip="true"
+          />
+        </div>
+
+        <div class="hero-date-footer">
+          <p class="hero-date-text">JUNE 21, 2025</p>
+          <p class="hero-place-text">AMALFI COAST, ITALY</p>
+          <svg class="handdrawn-heart" viewBox="0 0 36 32" aria-hidden="true">
+            <path d="M18 28 C14 23 4 17 5 9 C6 4 12 3 18 9 C24 3 30 4 31 9 C32 17 22 23 18 28 Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="torn-coastal-footer">
+        <svg class="torn-paper-edge-svg" viewBox="0 0 1440 72" preserveAspectRatio="none" aria-hidden="true">
+          <path
+            d="M0,26 L42,20 L86,31 L138,18 L190,29 L246,15 L298,27 L355,19 L415,32 L476,16 L532,28 L594,14 L648,29 L705,21 L762,33 L820,17 L880,27 L935,14 L992,28 L1054,19 L1116,30 L1178,16 L1242,26 L1304,18 L1365,28 L1440,20 L1440,72 L0,72 Z"
+            fill="#e9e3d9"
+            opacity="0.72"
+          />
+          <path
+            d="M0,34 L48,26 L96,38 L152,25 L205,36 L262,22 L318,34 L378,26 L438,39 L496,24 L554,36 L615,22 L670,37 L728,28 L786,40 L842,25 L904,35 L960,22 L1018,35 L1080,26 L1142,38 L1202,24 L1264,34 L1326,26 L1384,35 L1440,28 L1440,72 L0,72 Z"
+            fill="#b9cadd"
+          />
+        </svg>
+        <div class="torn-watercolor-band">
+          <p class="watercolor-handnote">we can't wait to celebrate with you</p>
+          <a href="#our-story" class="watercolor-scroll-circle" aria-label="Scroll down to Our Story">
+            <span>⌄</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECTION 2: COASTAL BLUE CAMEO & OCEAN GREETING + CALENDAR
+         ======================================================================= -->
+    <section class="coastal-blue-section" id="our-story">
+      <div class="coastal-container">
+        <p class="section-mini-kicker">21 · 06 · 2025 · AMALFI COAST</p>
+        <h2 class="coastal-section-heading">Anastasia &amp; Dmitry</h2>
+
+        <!-- Ornate Cameo Frame 1 (Flippable Oval Photo Card) -->
+        <div class="cameo-showcase-wrap">
+          <img
+            src="assets/coral-ivory.png"
+            alt=""
+            class="cameo-real-coral"
+            aria-hidden="true"
+            data-kismet-skip="true"
+          />
+
+          <div class="cameo-oval-frame auto-flip-card" data-auto-delay="180">
+            <div class="flip-stage oval-stage">
+              <div class="flip-inner">
+                <div class="flip-face flip-cover-side oval-cover">
+                  <img
+                    src="assets/starfish-color-aqua.png"
+                    alt=""
+                    class="flip-starfish-img sm"
+                    aria-hidden="true"
+                    data-kismet-skip="true"
+                  />
+                  <p class="flip-wish-quote sm">
+                    “Two souls, one horizon — forever anchored in love.”
+                  </p>
+                  <span class="flip-auto-pill sm">✦</span>
+                </div>
+                <div class="flip-face flip-photo-side oval-photo">
+                  <img
+                    src="images/photo_2026-10-22_16-13-38.jpg"
+                    alt="Anastasia and Dmitry kissing against white florals and Mediterranean sea"
+                    class="cameo-photo"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <svg class="cameo-rococo-rim" viewBox="0 0 360 280" aria-hidden="true">
+              <defs>
+                <linearGradient id="cameo-blue-rim" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#9cb5d5" />
+                  <stop offset="50%" stop-color="#6987af" />
+                  <stop offset="100%" stop-color="#48658c" />
+                </linearGradient>
+              </defs>
+              <ellipse cx="180" cy="140" rx="164" ry="124" fill="none" stroke="url(#cameo-blue-rim)" stroke-width="16" />
+              <ellipse cx="180" cy="140" rx="154" ry="114" fill="none" stroke="#dbe5f2" stroke-width="1.5" stroke-dasharray="4 3" />
+              <ellipse cx="180" cy="140" rx="173" ry="133" fill="none" stroke="#3c567a" stroke-width="2" stroke-dasharray="10 6" opacity="0.65" />
+              <path d="M150 14 Q180 2 210 14 Q195 24 180 18 Q165 24 150 14 Z" fill="#89a5ca" stroke="#dbe5f2" stroke-width="1" />
+              <path d="M150 266 Q180 278 210 266 Q195 256 180 262 Q165 256 150 266 Z" fill="#89a5ca" stroke="#dbe5f2" stroke-width="1" />
+            </svg>
+          </div>
+
+          <img
+            src="assets/starfish-ivory.png"
+            alt=""
+            class="real-starfish star-top-right"
+            aria-hidden="true"
+            data-kismet-skip="true"
+          />
+        </div>
+      </div>
+
+      <!-- Ocean Waves Scenic Spread -->
+      <div class="ocean-spread-banner">
+        <img
+          src="images/coastal-cliff-upright.jpg"
+          alt="Ocean waves crashing against rocky coast"
+          class="ocean-spread-bg-img"
+        />
+        <div class="ocean-spread-scrim" aria-hidden="true"></div>
+
+        <div class="ocean-spread-grid">
+          <article class="dear-guests-card">
+            <img src="assets/pearl-natural.png" alt="" class="real-pearl-pin" aria-hidden="true" data-kismet-skip="true" />
+            <p class="dear-guests-kicker">DEAR GUESTS</p>
+            <h3 class="dear-guests-quote">
+              Some love stories are written in the stars. Ours is written by the sea.
+            </h3>
+            <p class="dear-guests-body">
+              Together with our families, we joyfully invite you to witness our vows and celebrate our wedding weekend along the sun-kissed cliffs of the Amalfi Coast.
+            </p>
+            <img src="assets/seashell-ivory.png" alt="" class="spread-real-shell" aria-hidden="true" data-kismet-skip="true" />
+          </article>
+
+          <!-- Tilted Polaroid (Auto-reveals on scroll) -->
+          <div class="spread-polaroid-cluster">
+            <div class="tilted-polaroid auto-flip-card" data-auto-delay="220">
+              <div class="washi-tape mini-tape" aria-hidden="true"></div>
+              <div class="flip-stage ratio-4x5">
+                <div class="flip-inner">
+                  <div class="flip-face flip-cover-side compact">
+                    <img
+                      src="assets/starfish-color-coral.png"
+                      alt=""
+                      class="flip-starfish-img sm"
+                      aria-hidden="true"
+                      data-kismet-skip="true"
+                    />
+                    <p class="flip-wish-quote sm">
+                      “Where sky meets water, may every sunrise bring joy.”
+                    </p>
+                    <span class="flip-auto-pill sm">✦</span>
+                  </div>
+                  <div class="flip-face flip-photo-side">
+                    <img
+                      src="images/photo_2026-12-03_14-10-48.jpg"
+                      alt="Couple standing together overlooking a sailboat on the blue sea"
+                    />
+                  </div>
+                </div>
+              </div>
+              <p class="polaroid-hand-cap">By the sea · Ravello</p>
+            </div>
+
+            <div class="pearl-shell-ornament" aria-hidden="true">
+              <img src="assets/pearl-natural.png" alt="" class="real-pearl-bead" data-kismet-skip="true" />
+              <img src="assets/pearl-natural.png" alt="" class="real-pearl-bead small" data-kismet-skip="true" />
+            </div>
+          </div>
+        </div>
+
+        <div class="ocean-calendar-box" aria-label="Wedding Date Calendar June 2025">
+          <p class="cal-month-label">JUNE · 2025</p>
+          <div class="cal-weekdays">
+            <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
+          </div>
+          <div class="cal-days-grid">
+            <span></span><span></span><span></span><span></span><span></span><span></span><span>1</span>
+            <span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span>
+            <span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span>
+            <span>16</span><span>17</span><span>18</span><span>19</span><span>20</span>
+            <span class="cal-wedding-day">
+              <svg viewBox="0 0 36 32" aria-hidden="true">
+                <path d="M18 29 C13 24 3 17 4 9 C5 3.5 11.5 2.5 18 8.5 C24.5 2.5 31 3.5 32 9 C33 17 23 24 18 29 Z" fill="rgba(255,255,255,0.22)" stroke="#ffffff" stroke-width="1.5" />
+              </svg>
+              <b>21</b>
+            </span>
+            <span>22</span>
+            <span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span><span>29</span>
+            <span>30</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECTION 3: LOCATION / VENUE COLLAGE
+         ======================================================================= -->
+    <section class="coastal-location-section" id="details">
+      <div class="coastal-container">
+        <p class="section-mini-kicker">WHERE WE SAY I DO</p>
+        <h2 class="coastal-section-heading">The Location</h2>
+
+        <div class="location-collage-stage">
+          <div class="location-cameo-ring" aria-hidden="true"></div>
+
+          <img
+            src="assets/coral-ivory.png"
+            alt=""
+            class="loc-real-coral"
+            aria-hidden="true"
+            data-kismet-skip="true"
+          />
+
+          <!-- Layered Polaroid 1 (Auto-reveals on scroll) -->
+          <div class="loc-polaroid loc-pol-a auto-flip-card" data-auto-delay="180">
+            <div class="flip-stage ratio-4x44">
+              <div class="flip-inner">
+                <div class="flip-face flip-cover-side mini">
+                  <img src="assets/starfish-color-gold.png" alt="" class="flip-starfish-img xs" aria-hidden="true" data-kismet-skip="true" />
+                  <p class="flip-wish-quote xs">“Walk hand in hand through every tide.”</p>
+                  <span class="flip-auto-pill xs">✦</span>
+                </div>
+                <div class="flip-face flip-photo-side">
+                  <img
+                    src="images/photo_2026-12-03_14-10-51.jpg"
+                    alt="Couple walking hand in hand along coastal cliffs"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Layered Polaroid 2 (Auto-reveals on scroll) -->
+          <div class="loc-polaroid loc-pol-b auto-flip-card" data-auto-delay="380">
+            <div class="flip-stage ratio-4x44">
+              <div class="flip-inner">
+                <div class="flip-face flip-cover-side mini">
+                  <img src="assets/starfish-color-lavender.png" alt="" class="flip-starfish-img xs" aria-hidden="true" data-kismet-skip="true" />
+                  <p class="flip-wish-quote xs">“Cheers to sunlit shores &amp; laughter.”</p>
+                  <span class="flip-auto-pill xs">✦</span>
+                </div>
+                <div class="flip-face flip-photo-side">
+                  <img
+                    src="images/photo_2026-12-03_14-10-55.jpg"
+                    alt="Bride and groom celebrating barefoot at sunset by the beach waves"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Real Scallop Shell Venue Tag Card -->
+          <div class="shell-venue-card">
+            <img
+              src="assets/seashell-ivory.png"
+              alt=""
+              class="shell-venue-bg"
+              aria-hidden="true"
+              data-kismet-skip="true"
+            />
+            <div class="shell-venue-text">
+              <span class="venue-badge-kicker">TERRACE &amp; GARDEN</span>
+              <h3 class="venue-badge-name">Villa Cimbrone</h3>
+              <p class="venue-badge-sub">Ravello · Amalfi Coast</p>
+            </div>
+          </div>
+
+          <img
+            src="assets/starfish-blue.png"
+            alt=""
+            class="real-starfish star-loc"
+            aria-hidden="true"
+            data-kismet-skip="true"
+          />
+        </div>
+
+        <p class="location-address-line">Via Santa Chiara 26, 84010 Ravello SA, Amalfi Coast, Italy</p>
+
+        <div class="location-actions">
+          <a
+            href="https://maps.google.com/?q=Villa+Cimbrone+Ravello+Amalfi+Coast+Italy"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-coastal-cream"
+          >
+            <span>VIEW ON MAP</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECTION 4: TIMELINE / SCHEDULE
+         ======================================================================= -->
+    <section class="coastal-schedule-section" id="schedule">
+      <svg class="schedule-top-wave" viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,20 Q220,46 460,18 T940,24 T1440,16 L1440,48 L0,48 Z" fill="#4b6992" />
+      </svg>
+
+      <div class="coastal-container">
+        <p class="section-mini-kicker">SATURDAY · JUNE 21, 2025</p>
+        <h2 class="coastal-section-heading">Wedding Schedule</h2>
+
+        <div class="coastal-timeline">
+          <div class="timeline-center-line" aria-hidden="true"></div>
+
+          <div class="timeline-row">
+            <div class="tl-side tl-icon-side">
+              <svg viewBox="0 0 48 48" class="tl-line-icon" aria-hidden="true">
+                <path d="M12 20 L36 20 L24 34 Z" fill="none" stroke="currentColor" stroke-width="1.3" />
+                <line x1="24" y1="34" x2="24" y2="43" stroke="currentColor" stroke-width="1.3" />
+                <line x1="17" y1="43" x2="31" y2="43" stroke="currentColor" stroke-width="1.3" />
+                <circle cx="31" cy="14" r="3" fill="none" stroke="currentColor" stroke-width="1.2" />
+              </svg>
+            </div>
+            <div class="tl-node-dot" aria-hidden="true"></div>
+            <div class="tl-side tl-text-side">
+              <span class="tl-time">15:30</span>
+              <h3 class="tl-title">Arrival &amp; Aperitivo</h3>
+              <p class="tl-sub">Welcome lemon spritz at the Cliff Terrace</p>
+            </div>
+          </div>
+
+          <div class="timeline-row is-flipped">
+            <div class="tl-side tl-text-side">
+              <span class="tl-time">16:30</span>
+              <h3 class="tl-title">Seaside Ceremony</h3>
+              <p class="tl-sub">Exchange of vows overlooking the Tyrrhenian Sea</p>
+            </div>
+            <div class="tl-node-dot" aria-hidden="true"></div>
+            <div class="tl-side tl-icon-side">
+              <svg viewBox="0 0 48 48" class="tl-line-icon" aria-hidden="true">
+                <circle cx="19" cy="27" r="9" fill="none" stroke="currentColor" stroke-width="1.3" />
+                <circle cx="29" cy="27" r="9" fill="none" stroke="currentColor" stroke-width="1.3" />
+                <polygon points="24,10 27,15 24,18 21,15" fill="none" stroke="currentColor" stroke-width="1.2" />
+              </svg>
+            </div>
+          </div>
+
+          <div class="timeline-row">
+            <div class="tl-side tl-icon-side">
+              <svg viewBox="0 0 48 48" class="tl-line-icon" aria-hidden="true">
+                <path d="M14 14 L20 26 L18 39 M14 39 L22 39" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+                <path d="M34 14 L28 26 L30 39 M26 39 L34 39" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+                <path d="M24 9 L24 6 M19 10 L17 7 M29 10 L31 7" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+              </svg>
+            </div>
+            <div class="tl-node-dot" aria-hidden="true"></div>
+            <div class="tl-side tl-text-side">
+              <span class="tl-time">18:00</span>
+              <h3 class="tl-title">Sunset Champagne Toast</h3>
+              <p class="tl-sub">Golden hour portraits &amp; acoustic strings</p>
+            </div>
+          </div>
+
+          <div class="timeline-row is-flipped">
+            <div class="tl-side tl-text-side">
+              <span class="tl-time">19:30</span>
+              <h3 class="tl-title">Coastal Banquet</h3>
+              <p class="tl-sub">Candlelit Mediterranean dinner under the pergola</p>
+            </div>
+            <div class="tl-node-dot" aria-hidden="true"></div>
+            <div class="tl-side tl-icon-side">
+              <svg viewBox="0 0 48 48" class="tl-line-icon" aria-hidden="true">
+                <rect x="13" y="29" width="22" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.3" />
+                <rect x="17" y="20" width="14" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3" />
+                <path d="M24 11 C26 14 26 17 24 19 C22 17 22 14 24 11 Z" fill="none" stroke="currentColor" stroke-width="1.2" />
+              </svg>
+            </div>
+          </div>
+
+          <div class="timeline-row">
+            <div class="tl-side tl-icon-side">
+              <svg viewBox="0 0 48 48" class="tl-line-icon" aria-hidden="true">
+                <path d="M8 31 L40 31 L34 39 L14 39 Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" />
+                <path d="M24 11 L24 31 M24 12 L35 26 L24 26" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <div class="tl-node-dot" aria-hidden="true"></div>
+            <div class="tl-side tl-text-side">
+              <span class="tl-time">22:00</span>
+              <h3 class="tl-title">Starlight Dancing</h3>
+              <p class="tl-sub">Music, midnight gelato &amp; sea breeze</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECTION 5: DRESS CODE — 3 SILK CAMEO SWATCH FRAMES
+         ======================================================================= -->
+    <section class="coastal-dresscode-section" id="dresscode">
+      <div class="coastal-container">
+        <p class="section-mini-kicker">ATTIRE PALETTE</p>
+        <h2 class="coastal-section-heading">Dress Code</h2>
+        <p class="dresscode-intro">
+          We kindly invite our guests to dress in coastal formal attire inspired by midnight tides, sea mist, and luminous pearl.
+        </p>
+
+        <div class="silk-cameos-grid">
+          <div class="silk-cameo-item">
+            <div class="silk-oval silk-navy" aria-label="Midnight Navy Silk">
+              <span class="silk-drape"></span>
+            </div>
+            <span class="silk-label">Midnight Navy</span>
+          </div>
+
+          <div class="silk-cameo-item">
+            <div class="silk-oval silk-coastal" aria-label="Coastal Blue Silk">
+              <span class="silk-drape"></span>
+            </div>
+            <span class="silk-label">Coastal Blue</span>
+          </div>
+
+          <div class="silk-cameo-item">
+            <div class="silk-oval silk-pearl" aria-label="Pearl Ivory Silk">
+              <span class="silk-drape"></span>
+            </div>
+            <span class="silk-label">Pearl Ivory</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECTION 6: WISHES & NOTES WITH REAL PEARLS, CORAL & 2ND CAMEO
+         ======================================================================= -->
+    <section class="coastal-notes-section">
+      <div class="coastal-container">
+        <p class="section-mini-kicker">THOUGHTFUL NOTES</p>
+        <h2 class="coastal-section-heading">Wishes &amp; Details</h2>
+
+        <div class="notes-pearl-stack">
+          <p class="note-line">
+            Your warm presence by the sea is the greatest gift we could ever ask for. Should you wish to bless our new home, a heartfelt card or contribution is warmly appreciated.
+          </p>
+          <img src="assets/pearl-natural.png" alt="" class="real-pearl-divider" aria-hidden="true" data-kismet-skip="true" />
+          <p class="note-line">
+            As the evening breeze drifts off the Mediterranean, we recommend bringing a light shawl and comfortable terrace heels for the cobblestone gardens.
+          </p>
+          <img src="assets/pearl-natural.png" alt="" class="real-pearl-divider" aria-hidden="true" data-kismet-skip="true" />
+          <p class="note-line">
+            To allow all guests an evening of relaxed celebration, our ceremony and banquet are thoughtfully planned as an intimate adults-only gathering.
+          </p>
+        </div>
+
+        <!-- Second Sculpted Cameo Frame (Auto-reveals on scroll) -->
+        <div class="cameo-showcase-wrap cameo-second">
+          <img
+            src="assets/coral-ivory.png"
+            alt=""
+            class="cameo-real-coral flipped"
+            aria-hidden="true"
+            data-kismet-skip="true"
+          />
+          <div class="cameo-oval-frame auto-flip-card" data-auto-delay="200">
+            <div class="flip-stage oval-stage">
+              <div class="flip-inner">
+                <div class="flip-face flip-cover-side oval-cover">
+                  <img
+                    src="assets/starfish-color-sage.png"
+                    alt=""
+                    class="flip-starfish-img sm"
+                    aria-hidden="true"
+                    data-kismet-skip="true"
+                  />
+                  <p class="flip-wish-quote sm">
+                    “May every wave whisper kindness into your shared home.”
+                  </p>
+                  <span class="flip-auto-pill sm">✦</span>
+                </div>
+                <div class="flip-face flip-photo-side oval-photo">
+                  <img
+                    src="images/photo_2026-12-03_14-10-51.jpg"
+                    alt="Anastasia and Dmitry walking together along the coastal meadow"
+                    class="cameo-photo"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <svg class="cameo-rococo-rim" viewBox="0 0 360 280" aria-hidden="true">
+              <ellipse cx="180" cy="140" rx="164" ry="124" fill="none" stroke="url(#cameo-blue-rim)" stroke-width="16" />
+              <ellipse cx="180" cy="140" rx="154" ry="114" fill="none" stroke="#dbe5f2" stroke-width="1.5" stroke-dasharray="4 3" />
+            </svg>
+          </div>
+          <img
+            src="assets/starfish-blue.png"
+            alt=""
+            class="real-starfish star-cameo-second"
+            aria-hidden="true"
+            data-kismet-skip="true"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECTION 7: CONTACTS ON REAL SCALLOP SEASHELLS
+         ======================================================================= -->
+    <section class="coastal-contacts-section">
+      <div class="coastal-container">
+        <p class="section-mini-kicker">GET IN TOUCH</p>
+        <h2 class="coastal-section-heading">Contacts</h2>
+
+        <div class="shells-contact-grid">
+          <div class="seashell-contact-card">
+            <img
+              src="assets/seashell-ivory.png"
+              alt=""
+              class="seashell-card-img"
+              aria-hidden="true"
+              data-kismet-skip="true"
+            />
+            <div class="seashell-card-text">
+              <h3>Anastasia</h3>
+              <p>+39 089 857 210</p>
+              <span>Bride · Details &amp; Stay</span>
+            </div>
+          </div>
+
+          <div class="seashell-contact-card">
+            <img
+              src="assets/seashell-ivory.png"
+              alt=""
+              class="seashell-card-img"
+              aria-hidden="true"
+              data-kismet-skip="true"
+            />
+            <div class="seashell-card-text">
+              <h3>Dmitry</h3>
+              <p>+39 089 857 418</p>
+              <span>Groom · Travel &amp; Shuttle</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECTION 9: OCEAN WAVE COUNTDOWN & HEART LOCKET (FLIPPABLE WING)
+         ======================================================================= -->
+    <section class="coastal-countdown-section">
+      <img
+        src="images/coastal-cliff-upright.jpg"
+        alt="Mediterranean ocean waves backdrop"
+        class="countdown-ocean-bg"
+      />
+      <div class="countdown-ocean-scrim" aria-hidden="true"></div>
+
+      <div class="coastal-container countdown-inner">
+        <p class="countdown-kicker">COUNTING DOWN THE DAYS</p>
+        <h2 class="coastal-section-heading">We become family in:</h2>
+
+        <div class="countdown-digits-row" id="coastal-countdown">
+          <div class="cd-unit"><b id="cd-days">28</b><span>DAYS</span></div>
+          <i class="cd-dot" aria-hidden="true">·</i>
+          <div class="cd-unit"><b id="cd-hours">14</b><span>HOURS</span></div>
+          <i class="cd-dot" aria-hidden="true">·</i>
+          <div class="cd-unit"><b id="cd-mins">36</b><span>MINS</span></div>
+          <i class="cd-dot" aria-hidden="true">·</i>
+          <div class="cd-unit"><b id="cd-secs">08</b><span>SECS</span></div>
+        </div>
+
+        <!-- Twin Silver Heart Locket -->
+        <div class="heart-locket-stage">
+          <div class="locket-wing locket-left">
+            <span>Forever</span>
+            <small>21 · 06 · 2025</small>
+          </div>
+          <div class="locket-hinge" aria-hidden="true"></div>
+          <div class="locket-wing locket-right auto-flip-card" data-auto-delay="240">
+            <div class="flip-stage locket-stage">
+              <div class="flip-inner">
+                <div class="flip-face flip-cover-side locket-cover">
+                  <img src="assets/starfish-color-peach.png" alt="" class="flip-starfish-img xs" aria-hidden="true" data-kismet-skip="true" />
+                  <span class="flip-auto-pill xs">✦</span>
+                </div>
+                <div class="flip-face flip-photo-side">
+                  <img
+                    src="images/photo_2026-12-03_14-10-55.jpg"
+                    alt="Anastasia and Dmitry celebrating barefoot by the waves at sunset"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECTION 10: WEDDING PHOTO ALBUM — 6 HIDDEN-TO-REVEAL STARFISH WISH CARDS
+         ======================================================================= -->
+    <section class="coastal-album-section" id="album">
+      <div class="coastal-container album-container-rel">
+        <img src="assets/starfish-ivory.png" alt="" class="album-real-starfish" aria-hidden="true" data-kismet-skip="true" />
+        <img src="assets/seashell-ivory.png" alt="" class="album-real-shell" aria-hidden="true" data-kismet-skip="true" />
+        <img src="assets/coral-ivory.png" alt="" class="album-real-coral" aria-hidden="true" data-kismet-skip="true" />
+
+        <p class="section-mini-kicker">CAPTURED BY THE SEA</p>
+        <h2 class="coastal-section-heading">Wedding Photo Album</h2>
+        <p class="album-subtitle">
+          Every memory rests beneath a colorful sea star and a wedding wish — tap any card to flip and reveal the photograph.
+        </p>
+
+        <div class="album-actions-bar">
+          <button type="button" class="btn-album-toggle-all" id="btn-toggle-all-cards">
+            Reveal All Memories
+          </button>
+        </div>
+
+        <div class="coastal-album-grid">
+          <!-- Card 1: Pearl Ivory Starfish -->
+          <article
+            class="album-flip-card coastal-flip-trigger"
+            role="button"
+            tabindex="0"
+            aria-pressed="false"
+            aria-label="Flip Memory 01 to reveal photograph"
+            data-album-index="0"
+          >
+            <span class="washi-tape album-tape" aria-hidden="true"></span>
+            <div class="flip-stage ratio-4x46">
+              <div class="flip-inner">
+                <div class="flip-face flip-cover-side">
+                  <span class="flip-card-tag">MEMORY 01</span>
+                  <img src="assets/starfish-ivory.png" alt="" class="flip-starfish-img" aria-hidden="true" data-kismet-skip="true" />
+                  <p class="flip-wish-quote">“May your love shine brighter with every rising tide.”</p>
+                  <span class="flip-tap-pill">TAP TO FLIP ↻</span>
+                </div>
+                <div class="flip-face flip-photo-side">
+                  <img src="images/coastal-horizon-upright.jpg" alt="Couple portrait on the Amalfi horizon" class="album-photo-img" />
+                  <button type="button" class="btn-zoom-photo" data-zoom-index="0" aria-label="Enlarge Memory 01">⤢</button>
+                </div>
+              </div>
+            </div>
+            <span class="album-card-caption">01 · By the Horizon</span>
+          </article>
+
+          <!-- Card 2: Deep Midnight Navy Starfish -->
+          <article
+            class="album-flip-card coastal-flip-trigger"
+            role="button"
+            tabindex="0"
+            aria-pressed="false"
+            aria-label="Flip Memory 02 to reveal photograph"
+            data-album-index="1"
+          >
+            <span class="washi-tape album-tape" aria-hidden="true"></span>
+            <div class="flip-stage ratio-4x46">
+              <div class="flip-inner">
+                <div class="flip-face flip-cover-side">
+                  <span class="flip-card-tag">MEMORY 02</span>
+                  <img src="assets/starfish-color-navy.png" alt="" class="flip-starfish-img" aria-hidden="true" data-kismet-skip="true" />
+                  <p class="flip-wish-quote">“Rooted in trust, blooming in endless coastal light.”</p>
+                  <span class="flip-tap-pill">TAP TO FLIP ↻</span>
+                </div>
+                <div class="flip-face flip-photo-side">
+                  <img src="images/photo_2026-10-22_16-13-38.jpg" alt="Couple embracing among white coastal blooms" class="album-photo-img" />
+                  <button type="button" class="btn-zoom-photo" data-zoom-index="1" aria-label="Enlarge Memory 02">⤢</button>
+                </div>
+              </div>
+            </div>
+            <span class="album-card-caption">02 · Garden Embrace</span>
+          </article>
+
+          <!-- Card 3: Seafoam Aqua Starfish -->
+          <article
+            class="album-flip-card coastal-flip-trigger"
+            role="button"
+            tabindex="0"
+            aria-pressed="false"
+            aria-label="Flip Memory 03 to reveal photograph"
+            data-album-index="2"
+          >
+            <span class="washi-tape album-tape" aria-hidden="true"></span>
+            <div class="flip-stage ratio-4x46">
+              <div class="flip-inner">
+                <div class="flip-face flip-cover-side">
+                  <span class="flip-card-tag">MEMORY 03</span>
+                  <img src="assets/starfish-color-aqua.png" alt="" class="flip-starfish-img" aria-hidden="true" data-kismet-skip="true" />
+                  <p class="flip-wish-quote">“May calm waters carry your dreams across every horizon.”</p>
+                  <span class="flip-tap-pill">TAP TO FLIP ↻</span>
+                </div>
+                <div class="flip-face flip-photo-side">
+                  <img src="images/photo_2026-12-03_14-10-48.jpg" alt="Sailboat on the deep blue horizon behind the couple" class="album-photo-img" />
+                  <button type="button" class="btn-zoom-photo" data-zoom-index="2" aria-label="Enlarge Memory 03">⤢</button>
+                </div>
+              </div>
+            </div>
+            <span class="album-card-caption">03 · Sailboat Morning</span>
+          </article>
+
+          <!-- Card 4: Blush Coral Pink Starfish -->
+          <article
+            class="album-flip-card coastal-flip-trigger"
+            role="button"
+            tabindex="0"
+            aria-pressed="false"
+            aria-label="Flip Memory 04 to reveal photograph"
+            data-album-index="3"
+          >
+            <span class="washi-tape album-tape" aria-hidden="true"></span>
+            <div class="flip-stage ratio-4x46">
+              <div class="flip-inner">
+                <div class="flip-face flip-cover-side">
+                  <span class="flip-card-tag">MEMORY 04</span>
+                  <img src="assets/starfish-color-coral.png" alt="" class="flip-starfish-img" aria-hidden="true" data-kismet-skip="true" />
+                  <p class="flip-wish-quote">“Hand in hand, heart to heart, through every quiet moment.”</p>
+                  <span class="flip-tap-pill">TAP TO FLIP ↻</span>
+                </div>
+                <div class="flip-face flip-photo-side">
+                  <img src="images/photo_2026-12-03_14-10-51.jpg" alt="Black and white coastal meadow stroll" class="album-photo-img" />
+                  <button type="button" class="btn-zoom-photo" data-zoom-index="3" aria-label="Enlarge Memory 04">⤢</button>
+                </div>
+              </div>
+            </div>
+            <span class="album-card-caption">04 · Coastal Bluff</span>
+          </article>
+
+          <!-- Card 5: Sunlit Champagne Gold Starfish -->
+          <article
+            class="album-flip-card coastal-flip-trigger"
+            role="button"
+            tabindex="0"
+            aria-pressed="false"
+            aria-label="Flip Memory 05 to reveal photograph"
+            data-album-index="4"
+          >
+            <span class="washi-tape album-tape" aria-hidden="true"></span>
+            <div class="flip-stage ratio-4x46">
+              <div class="flip-inner">
+                <div class="flip-face flip-cover-side">
+                  <span class="flip-card-tag">MEMORY 05</span>
+                  <img src="assets/starfish-color-gold.png" alt="" class="flip-starfish-img" aria-hidden="true" data-kismet-skip="true" />
+                  <p class="flip-wish-quote">“Dance barefoot in the golden surf, today and always.”</p>
+                  <span class="flip-tap-pill">TAP TO FLIP ↻</span>
+                </div>
+                <div class="flip-face flip-photo-side">
+                  <img src="images/photo_2026-12-03_14-10-55.jpg" alt="Barefoot sunset celebration in the shallow surf" class="album-photo-img" />
+                  <button type="button" class="btn-zoom-photo" data-zoom-index="4" aria-label="Enlarge Memory 05">⤢</button>
+                </div>
+              </div>
+            </div>
+            <span class="album-card-caption">05 · Golden Surf</span>
+          </article>
+
+          <!-- Card 6: Periwinkle Lavender Starfish -->
+          <article
+            class="album-flip-card coastal-flip-trigger"
+            role="button"
+            tabindex="0"
+            aria-pressed="false"
+            aria-label="Flip Memory 06 to reveal photograph"
+            data-album-index="5"
+          >
+            <span class="washi-tape album-tape" aria-hidden="true"></span>
+            <div class="flip-stage ratio-4x46">
+              <div class="flip-inner">
+                <div class="flip-face flip-cover-side">
+                  <span class="flip-card-tag">MEMORY 06</span>
+                  <img src="assets/starfish-color-lavender.png" alt="" class="flip-starfish-img" aria-hidden="true" data-kismet-skip="true" />
+                  <p class="flip-wish-quote">“Written in salt air and starlight — endlessly yours.”</p>
+                  <span class="flip-tap-pill">TAP TO FLIP ↻</span>
+                </div>
+                <div class="flip-face flip-photo-side">
+                  <img src="images/coastal-cliff-upright.jpg" alt="Couple standing near crashing ocean waves" class="album-photo-img" />
+                  <button type="button" class="btn-zoom-photo" data-zoom-index="5" aria-label="Enlarge Memory 06">⤢</button>
+                </div>
+              </div>
+            </div>
+            <span class="album-card-caption">06 · Ocean Breeze</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECTION 10: INTERACTIVE RSVP CARD (FINAL SECTION AT THE BOTTOM)
+         ======================================================================= -->
+    <section class="coastal-rsvp-section" id="rsvp">
+      <div class="coastal-container">
+        <div class="rsvp-paper-card">
+          <img src="assets/coral-ivory.png" alt="" class="rsvp-real-coral" aria-hidden="true" data-kismet-skip="true" />
+          <img src="assets/pearl-natural.png" alt="" class="rsvp-real-pearl p-tl" aria-hidden="true" data-kismet-skip="true" />
+          <img src="assets/pearl-natural.png" alt="" class="rsvp-real-pearl p-tr" aria-hidden="true" data-kismet-skip="true" />
+          <img src="assets/pearl-natural.png" alt="" class="rsvp-real-pearl p-mr" aria-hidden="true" data-kismet-skip="true" />
+
+          <img
+            src="assets/starfish-ivory.png"
+            alt=""
+            class="rsvp-real-starfish"
+            aria-hidden="true"
+            data-kismet-skip="true"
+          />
+
+          <img
+            src="assets/seashell-ivory.png"
+            alt=""
+            class="rsvp-real-shell"
+            aria-hidden="true"
+            data-kismet-skip="true"
+          />
+
+          <p class="rsvp-card-kicker">KINDLY REPLY BY MAY 15, 2025</p>
+          <h2 class="rsvp-card-title">RSVP</h2>
+
+          <form class="coastal-rsvp-form" id="coastal-rsvp-form">
+            <div class="rsvp-field">
+              <label for="rsvp-name">Your Full Name</label>
+              <input id="rsvp-name" name="name" type="text" placeholder="e.g. Elena &amp; Marco Rossi" required />
+            </div>
+
+            <div class="rsvp-field">
+              <span class="rsvp-group-label">Will you be attending?</span>
+              <label class="rsvp-option"><input type="radio" name="attendance" value="yes" checked /> <span>Joyfully accepts</span></label>
+              <label class="rsvp-option"><input type="radio" name="attendance" value="no" /> <span>Regretfully declines</span></label>
+            </div>
+
+            <div class="rsvp-field">
+              <span class="rsvp-group-label">Preferred Drinks</span>
+              <div class="rsvp-checks-grid">
+                <label class="rsvp-option"><input type="checkbox" name="drinks" value="Champagne" /> <span>Champagne</span></label>
+                <label class="rsvp-option"><input type="checkbox" name="drinks" value="White Wine" /> <span>White Wine</span></label>
+                <label class="rsvp-option"><input type="checkbox" name="drinks" value="Rosé" /> <span>Rosé</span></label>
+                <label class="rsvp-option"><input type="checkbox" name="drinks" value="Amalfi Spritz" /> <span>Amalfi Spritz</span></label>
+                <label class="rsvp-option"><input type="checkbox" name="drinks" value="Non-alcoholic" /> <span>Non-alcoholic</span></label>
+              </div>
+            </div>
+
+            <div class="rsvp-field">
+              <span class="rsvp-group-label">Do you need coastal shuttle transfer?</span>
+              <label class="rsvp-option"><input type="radio" name="transfer" value="yes" /> <span>Yes, please reserve a seat</span></label>
+              <label class="rsvp-option"><input type="radio" name="transfer" value="no" checked /> <span>No, arriving independently</span></label>
+            </div>
+
+            <div class="rsvp-field">
+              <label for="rsvp-note">A Note for the Couple</label>
+              <textarea id="rsvp-note" name="note" rows="2" placeholder="Dietary notes or warm wishes..."></textarea>
+            </div>
+
+            <button type="submit" class="btn-rsvp-submit">SEND CONFIRMATION</button>
+          </form>
+
+          <div class="rsvp-confirm-box" id="rsvp-confirm-box" hidden>
+            <p class="confirm-icon">❦</p>
+            <h3>Grazie! Your RSVP is Confirmed</h3>
+            <p id="rsvp-confirm-summary">We cannot wait to raise a glass with you by the Amalfi Coast.</p>
+          </div>
+        </div>
+
+        <footer class="coastal-end-footer">
+          <p class="footer-monogram">A / D</p>
+          <p class="footer-signoff">Anastasia &amp; Dmitry · Amalfi Coast · June 21, 2025</p>
+        </footer>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Photo Lightbox Dialog -->
+  <dialog class="coastal-lightbox" id="coastal-lightbox" aria-label="Enlarged wedding photograph">
+    <button type="button" class="lb-close" id="lb-close" aria-label="Close photo">✕</button>
+    <button type="button" class="lb-nav lb-prev" id="lb-prev" aria-label="Previous photo">‹</button>
+    <figure class="lb-figure">
+      <img src="" alt="" id="lb-img" data-kismet-skip="true" />
+      <figcaption id="lb-caption"></figcaption>
+    </figure>
+    <button type="button" class="lb-nav lb-next" id="lb-next" aria-label="Next photo">›</button>
+  </dialog>
+
+  <div class="coastal-toast" id="coastal-toast" role="status" aria-live="polite"></div>
+</body>
+</html>
