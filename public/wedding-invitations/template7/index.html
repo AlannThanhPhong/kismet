@@ -17,15 +17,15 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="style.css?v=20261203-coastal-v4" />
-  <script src="coastal.js?v=20261203-coastal-v4" defer></script>
+  <link rel="stylesheet" href="style.css?v=20261203-coastal-v6" />
+  <script src="coastal.js?v=20261203-coastal-v6" defer></script>
 </head>
 <body class="invitation-closed">
   <!-- Background Music -->
   <audio
     id="wedding-music"
-    src="/music/wedding/ido.mp3"
-    data-song-title="IDO"
+    src="music/ocean-of-us.weba"
+    data-song-title="Ocean of Us"
     preload="auto"
     loop
   ></audio>
@@ -70,6 +70,9 @@
         <span></span><span></span><span></span><span></span>
         <span></span><span></span><span></span><span></span>
       </div>
+
+      <!-- Underwater Rising Air Bubbles on Gate -->
+      <div class="undersea-bubbles-layer gate-bubbles" aria-hidden="true"></div>
     </div>
 
     <div class="aqua-exit-ripple" id="aqua-exit-ripple" aria-hidden="true"></div>
@@ -135,7 +138,7 @@
 
       <p class="gate-open-hint">
         <span class="hint-vi">TAP THE SHELL SEAL TO OPEN</span>
-        <span class="hint-en">Enter our coastal celebration · ♪ Plays <em>IDO</em></span>
+        <span class="hint-en">Enter our coastal celebration · ♪ Plays <em>Ocean of Us</em></span>
       </p>
     </div>
   </section>
@@ -160,7 +163,7 @@
       aria-pressed="false"
     >
       <span class="audio-disc" aria-hidden="true">♪</span>
-      <span id="coastal-audio-label">IDO</span>
+      <span id="coastal-audio-label">Ocean of Us</span>
     </button>
   </div>
 
@@ -170,6 +173,9 @@
        tap to flip and reveal the photo.
        ========================================================================= -->
   <main class="coastal-main" id="coastal-main">
+    <!-- Ambient Underwater Sunbeams & Rising Sea Air Bubbles -->
+    <div class="undersea-sun-rays" aria-hidden="true"></div>
+    <div class="undersea-bubbles-layer main-bubbles" id="undersea-bubbles-layer" aria-hidden="true"></div>
 
     <!-- =======================================================================
          SECTION 1: HERO — EXACT "MẪU ĐẦU" (IMAGE 2 TOP-LEFT)
@@ -699,7 +705,7 @@
         <p class="section-mini-kicker">ATTIRE PALETTE</p>
         <h2 class="coastal-section-heading">Dress Code</h2>
         <p class="dresscode-intro">
-          We kindly invite our guests to dress in coastal formal attire inspired by midnight tides, sea mist, and luminous pearl.
+          We kindly invite our guests to dress in coastal formal attire inspired by midnight tides, sea mist, and obsidian black.
         </p>
 
         <div class="silk-cameos-grid">
@@ -718,10 +724,10 @@
           </div>
 
           <div class="silk-cameo-item">
-            <div class="silk-oval silk-pearl" aria-label="Pearl Ivory Silk">
+            <div class="silk-oval silk-black" aria-label="Midnight Black Silk">
               <span class="silk-drape"></span>
             </div>
-            <span class="silk-label">Pearl Ivory</span>
+            <span class="silk-label">Midnight Black</span>
           </div>
         </div>
       </div>
@@ -867,25 +873,39 @@
           <div class="cd-unit"><b id="cd-secs">08</b><span>SECS</span></div>
         </div>
 
-        <!-- Twin Silver Heart Locket -->
-        <div class="heart-locket-stage">
-          <div class="locket-wing locket-left">
-            <span>Forever</span>
-            <small>21 · 06 · 2025</small>
+        <!-- Open Real Scallop Clamshell Keepsake with Pearl Hinge -->
+        <div class="clamshell-keepsake-stage">
+          <!-- Left Scallop Shell Valve -->
+          <div class="clamshell-valve left">
+            <img src="assets/seashell-ivory.png" alt="" class="clamshell-outer-img" aria-hidden="true" data-kismet-skip="true" />
+            <div class="clamshell-nacre-dish">
+              <span>Forever</span>
+              <small>21 · 06 · 2025</small>
+            </div>
           </div>
-          <div class="locket-hinge" aria-hidden="true"></div>
-          <div class="locket-wing locket-right auto-flip-card" data-auto-delay="240">
-            <div class="flip-stage locket-stage">
-              <div class="flip-inner">
-                <div class="flip-face flip-cover-side locket-cover">
-                  <img src="assets/starfish-color-peach.png" alt="" class="flip-starfish-img xs" aria-hidden="true" data-kismet-skip="true" />
-                  <span class="flip-auto-pill xs">✦</span>
-                </div>
-                <div class="flip-face flip-photo-side">
-                  <img
-                    src="images/photo_2026-12-03_14-10-55.jpg"
-                    alt="Anastasia and Dmitry celebrating barefoot by the waves at sunset"
-                  />
+
+          <!-- Hinged Clasp & Real Luminous Pearl -->
+          <div class="clamshell-hinge-pearl" aria-hidden="true">
+            <span class="clamshell-metal-clasp"></span>
+            <img src="assets/pearl-natural.png" alt="" class="clamshell-center-pearl" data-kismet-skip="true" />
+          </div>
+
+          <!-- Right Scallop Shell Valve (Auto-Reveals Couple Photo on Scroll) -->
+          <div class="clamshell-valve right auto-flip-card" data-auto-delay="240">
+            <img src="assets/seashell-ivory.png" alt="" class="clamshell-outer-img" aria-hidden="true" data-kismet-skip="true" />
+            <div class="clamshell-nacre-dish photo-dish">
+              <div class="flip-stage clamshell-flip-stage">
+                <div class="flip-inner">
+                  <div class="flip-face flip-cover-side clamshell-cover">
+                    <img src="assets/starfish-color-peach.png" alt="" class="flip-starfish-img xs" aria-hidden="true" data-kismet-skip="true" />
+                    <span class="flip-auto-pill xs">✦</span>
+                  </div>
+                  <div class="flip-face flip-photo-side clamshell-photo">
+                    <img
+                      src="images/photo_2026-12-03_14-10-55.jpg"
+                      alt="Anastasia and Dmitry celebrating barefoot by the waves at sunset"
+                    />
+                  </div>
                 </div>
               </div>
             </div>

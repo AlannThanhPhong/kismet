@@ -13,7 +13,7 @@ export const STYLES = ["Minimalist", "B&W", "Muted Color", "Mid Century", "Flora
 export const TYPES = ["Invitation", "Save the Date", "Invitation Suite (3-Piece)", "Invitation Suite (5-Piece)", "Menu", "Sign"] as const;
 export const FEATURES = [{ id: "music", label: "Nhạc nền" }, { id: "rsvp", label: "RSVP" }, { id: "gallery", label: "Album ảnh" }, { id: "qr", label: "VietQR" }, { id: "video", label: "Video" }] as const;
 export const TEMPLATE_TAG_GROUPS = [
-  { id: "styles", label: "Styles & trends", tags: ["Romantic", "French Style", "Korean Style", "Minimalist", "Cinematic", "Vintage", "Luxury", "Doodle Art", "Photobooth", "Scrapbook", "Cartoon Couple", "Y2K", "Watercolor"] },
+  { id: "styles", label: "Styles & trends", tags: ["Romantic", "French Style", "Korean Style", "Minimalist", "Monochrome", "Cinematic", "Vintage", "Luxury", "Doodle Art", "Photobooth", "Scrapbook", "Cartoon Couple", "Y2K", "Watercolor"] },
   { id: "mood", label: "Wedding mood", tags: ["Dreamy", "Elegant", "Playful", "Fairytale", "Coquette", "Old Money", "Modern"] },
   { id: "culture", label: "Nature & culture", tags: ["Garden", "Boho", "Coastal", "Asian Traditional", "Korean Style", "Destination Wedding"] },
   { id: "digital", label: "Digital experience", tags: ["Interactive", "Animated", "Video Invitation", "3D Experience", "Digital Love Letter", "RSVP Interactive"] },
